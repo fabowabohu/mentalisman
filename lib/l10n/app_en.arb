@@ -12,7 +12,6 @@
   "exerciseDayForDateDescription": "Name the weekday of a random date.",
   "exerciseMentalMath": "Lightning Calculation",
   "exerciseMentalMathDescription": "Solve arithmetic, powers and roots in your head.",
-  "comingSoon": "This exercise is coming soon.",
   "settingsTitle": "Settings",
   "settingsLanguage": "Language",
   "settingsAbout": "About",
@@ -33,5 +32,119 @@
         "type": "String"
       }
     }
-  }
+  },
+  "check": "Check",
+  "newTask": "New",
+  "showSolution": "Show solution",
+  "correct": "Correct!",
+  "wrongTryAgain": "Not quite. Try again.",
+  "solutionIs": "Solution: {value}",
+  "@solutionIs": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "exerciseSettings": "Exercise settings",
+  "apply": "Apply",
+  "cancel": "Cancel",
+  "statsTitle": "Statistics",
+  "statsTasks": "Tasks",
+  "statsFirstTry": "Correct on first try",
+  "statsAvgTime": "Average time (solved tasks)",
+  "statsNone": "No data yet",
+  "statsReset": "Reset",
+  "statsRate": "{percent}% ({count} of {total})",
+  "@statsRate": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "statsSummary": "{rate} first try · avg {time}",
+  "@statsSummary": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "msTarget": "Target sum {sum}",
+  "@msTarget": {
+    "placeholders": {
+      "sum": {
+        "type": "String"
+      }
+    }
+  },
+  "msSize": "Size",
+  "msSumRange": "Target sum range",
+  "msFrom": "from",
+  "msTo": "to",
+  "msMinHint": "Smallest possible sum: {min}",
+  "@msMinHint": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "msDivisibleBy3": "For 3×3 the sum must be divisible by 3.",
+  "msNoValidSum": "There is no possible target sum in this range.",
+  "msFillAll": "Please fill in all fields.",
+  "msDuplicates": "Each number may appear only once.",
+  "msTooSmall": "Numbers must be at least 1.",
+  "msWrongSums": "The sums marked in red are wrong.",
+  "dfdQuestion": "Which weekday is {date}?",
+  "@dfdQuestion": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dfdRange": "Date range",
+  "dfdCurrentYear": "Current year only",
+  "dfdCustom": "Custom range",
+  "dfdFromYear": "from year",
+  "dfdToYear": "to year",
+  "dfdInvalidRange": "Years {min} to {max} are allowed, “from” must not be after “to”.",
+  "@dfdInvalidRange": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "aboutCalendarNote": "“A Day for Any Date” always uses the Gregorian calendar, from 1583 onwards. Protestant parts of Germany only adopted it in 1700, Great Britain in 1752.",
+  "mmOperations": "Operations",
+  "mmAdd": "Addition",
+  "mmSubtract": "Subtraction",
+  "mmMultiply": "Multiplication",
+  "mmDivide": "Division",
+  "mmPower": "Power",
+  "mmRoot": "Root",
+  "mmDigits": "Number of digits",
+  "mmExponents": "Exponents",
+  "mmRoots": "Root types",
+  "mmSquareRoot": "Square root",
+  "mmCubeRoot": "Cube root",
+  "mmAnswer": "Result",
+  "mmNeedOperation": "Select at least one operation.",
+  "mmNeedExponent": "Select at least one exponent for powers.",
+  "mmNeedRoot": "Select at least one root type."
 }

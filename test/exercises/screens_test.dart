@@ -1,0 +1,215 @@
+import 'dart:convert';
+import 'dart:math';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mentalisman/src/app/app.dart';
+import 'package:mentalisman/src/exercises/common/exercise_widgets.dart';
+import 'package:mentalisman/src/exercises/day_for_date/calendar_names.dart';
+import 'package:mentalisman/src/exercises/day_for_date/day_for_date.dart';
+import 'package:mentalisman/src/exercises/day_for_date/day_for_date_screen.dart';
+import 'package:mentalisman/src/exercises/magic_square/magic_square.dart';
+import 'package:mentalisman/src/exercises/mental_math/mental_math.dart';
+import 'package:mentalisman/src/settings/locale_controller.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// Opens [slug] in the German app with a seeded random source.
+Future<SharedPreferences> _open(
+  WidgetTester tester,
+  String slug, {
+  int seed = 1,
+}) async {
+  tester.view.physicalSize = const Size(900, 1800);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  SharedPreferences.setMockInitialValues({'locale': 'de'});
+  final prefs = await SharedPreferences.getInstance();
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        randomProvider.overrideWithValue(Random(seed)),
+        deviceRegionProvider.overrideWithValue('DE'),
+      ],
+      child: const MentalismanApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
+  await tester.tap(find.byKey(Key('exercise-$slug')));
+  await _settle(tester);
+  return prefs;
+}
+
+/// Like pumpAndSettle, but tolerates the ticking task timer.
+Future<void> _settle(WidgetTester tester) async {
+  for (var i = 0; i < 8; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
+Future<void> _tap(WidgetTester tester, String key) async {
+  await tester.ensureVisible(find.byKey(Key(key)));
+  await tester.tap(find.byKey(Key(key)));
+  await _settle(tester);
+}
+
+Map<String, dynamic> _stats(SharedPreferences p, String slug) =>
+    jsonDecode(p.getString('stats.$slug')!) as Map<String, dynamic>;
+
+void main() {
+  testWidgets('mental math: wrong, then right', (tester) async {
+    final prefs = await _open(tester, 'mental-math', seed: 11);
+    final task = MentalMath.generate(const MentalMathSettings(), Random(11));
+
+    expect(find.text('Noch keine Daten'), findsOneWidget);
+    await tester.enterText(
+      find.byKey(const Key('mmInput')),
+      '${task.result + 1}',
+    );
+    await _tap(tester, 'checkButton');
+    expect(find.text('Leider falsch. Versuch es noch einmal.'), findsOneWidget);
+
+    await tester.enterText(find.byKey(const Key('mmInput')), '${task.result}');
+    await _tap(tester, 'checkButton');
+    expect(find.text('Richtig!'), findsOneWidget);
+    expect(_stats(prefs, 'mental-math'), containsPair('tasks', 1));
+    expect(_stats(prefs, 'mental-math'), containsPair('firstTry', 0));
+    expect(find.textContaining('0 % (0 von 1)'), findsOneWidget);
+  });
+
+  testWidgets('mental math: settings restrict operations', (tester) async {
+    final prefs = await _open(tester, 'mental-math');
+    await _tap(tester, 'exerciseSettingsButton');
+    for (final op in ['add', 'subtract', 'multiply', 'divide']) {
+      await _tap(tester, 'mm-op-$op');
+    }
+    expect(find.text('Mindestens eine Rechenart wählen.'), findsOneWidget);
+    expect(
+      tester
+          .widget<FilledButton>(find.byKey(const Key('settingsApply')))
+          .onPressed,
+      isNull,
+    );
+    await _tap(tester, 'mm-op-power');
+    await _tap(tester, 'mm-exp-2');
+    await _tap(tester, 'settingsApply');
+
+    final task = tester.widget<Text>(find.byKey(const Key('mmTask'))).data!;
+    expect(task, endsWith('³ ='));
+    final stored = jsonDecode(prefs.getString('settings.mental-math')!);
+    expect(stored['operations'], ['power']);
+    expect(stored['exponents'], [3]);
+  });
+
+  testWidgets('day for date: wrong weekday, then right', (tester) async {
+    final prefs = await _open(tester, 'day-for-date', seed: 5);
+    final date = DayForDate.randomDate(1900, 2099, Random(5));
+    final answer = DayForDate.weekday(date);
+    final wrong = answer % 7 + 1;
+
+    expect(
+      find.text('Welcher Wochentag ist der ${formatLongDate(date, 'de')}?'),
+      findsOneWidget,
+    );
+    await _tap(tester, 'weekday-$wrong');
+    await _tap(tester, 'checkButton');
+    expect(find.text('Leider falsch. Versuch es noch einmal.'), findsOneWidget);
+
+    await _tap(tester, 'weekday-$answer');
+    await _tap(tester, 'checkButton');
+    expect(find.text('Richtig!'), findsOneWidget);
+    expect(_stats(prefs, 'day-for-date'), containsPair('firstTry', 0));
+    expect(_stats(prefs, 'day-for-date'), containsPair('solved', 1));
+  });
+
+  testWidgets('day for date: reveal names the weekday', (tester) async {
+    final prefs = await _open(tester, 'day-for-date', seed: 6);
+    final date = DayForDate.randomDate(1900, 2099, Random(6));
+    await _tap(tester, 'revealButton');
+    expect(
+      find.text('Lösung: ${weekdayName(DayForDate.weekday(date), 'de')}'),
+      findsOneWidget,
+    );
+    expect(_stats(prefs, 'day-for-date'), containsPair('solved', 0));
+  });
+
+  testWidgets('magic square: incomplete, duplicates, reveal, solve', (
+    tester,
+  ) async {
+    final prefs = await _open(tester, 'magic-square', seed: 3);
+    final r = Random(3);
+    final first = MagicSquare.pickSum(4, 34, 100, r)!;
+    final second = MagicSquare.pickSum(4, 34, 100, r)!;
+    expect(find.text('Zielsumme $first'), findsOneWidget);
+
+    await _tap(tester, 'checkButton');
+    expect(find.text('Bitte alle Felder ausfüllen.'), findsOneWidget);
+    expect(prefs.getString('stats.magic-square'), isNull);
+
+    for (var i = 0; i < 16; i++) {
+      await tester.enterText(find.byKey(Key('cell-$i')), '7');
+    }
+    await _tap(tester, 'checkButton');
+    expect(
+      find.textContaining('Jede Zahl darf nur einmal vorkommen.'),
+      findsOneWidget,
+    );
+
+    await _tap(tester, 'revealButton');
+    final sol = MagicSquare.solution(4, first);
+    expect(
+      tester
+          .widget<TextField>(find.byKey(const Key('cell-0')))
+          .controller!
+          .text,
+      '${sol[0]}',
+    );
+    expect(_stats(prefs, 'magic-square'), containsPair('tasks', 1));
+    expect(_stats(prefs, 'magic-square'), containsPair('solved', 0));
+
+    await _tap(tester, 'newButton');
+    expect(find.text('Zielsumme $second'), findsOneWidget);
+    final own = MagicSquare.solution(4, second);
+    for (var i = 0; i < 16; i++) {
+      await tester.enterText(find.byKey(Key('cell-$i')), '${own[i]}');
+    }
+    await _tap(tester, 'checkButton');
+    expect(find.text('Richtig!'), findsOneWidget);
+    expect(_stats(prefs, 'magic-square'), containsPair('firstTry', 1));
+    expect(_stats(prefs, 'magic-square'), containsPair('tasks', 2));
+  });
+
+  testWidgets('magic square: settings reject impossible range', (tester) async {
+    final prefs = await _open(tester, 'magic-square');
+    await _tap(tester, 'exerciseSettingsButton');
+    await _tap(tester, 'ms-size-3');
+    await tester.enterText(find.byKey(const Key('ms-from')), '16');
+    await tester.enterText(find.byKey(const Key('ms-to')), '17');
+    await _settle(tester);
+    expect(
+      find.text('Im Bereich liegt keine mögliche Zielsumme.'),
+      findsOneWidget,
+    );
+    await tester.enterText(find.byKey(const Key('ms-to')), '18');
+    await _settle(tester);
+    await _tap(tester, 'settingsApply');
+    expect(find.text('Zielsumme 18'), findsOneWidget);
+    expect(find.byKey(const Key('cell-8')), findsOneWidget);
+    expect(find.byKey(const Key('cell-9')), findsNothing);
+    expect(jsonDecode(prefs.getString('settings.magic-square')!), {
+      'size': 3,
+      'from': 16,
+      'to': 18,
+    });
+  });
+
+  testWidgets('stats sheet resets', (tester) async {
+    final prefs = await _open(tester, 'mental-math');
+    await _tap(tester, 'revealButton');
+    expect(_stats(prefs, 'mental-math'), containsPair('tasks', 1));
+    await _tap(tester, 'statsButton');
+    await _tap(tester, 'statsReset');
+    expect(_stats(prefs, 'mental-math'), containsPair('tasks', 0));
+  });
+}

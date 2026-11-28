@@ -20,8 +20,13 @@ class AboutScreen extends StatelessWidget {
           Text(l10n.version(AppInfo.version), style: text.bodySmall),
           const SizedBox(height: 16),
           Text(l10n.aboutText),
+          const SizedBox(height: 12),
+          Text(l10n.aboutCalendarNote),
           const SizedBox(height: 24),
-          Text(l10n.copyrightText(AppInfo.copyrightYear), style: text.bodySmall),
+          Text(
+            l10n.copyrightText(AppInfo.copyrightYear),
+            style: text.bodySmall,
+          ),
         ],
       ),
     );

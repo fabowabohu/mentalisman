@@ -43,6 +43,9 @@ lib/
   src/app/                  MaterialApp, Router
   src/onboarding/           Sprachwahl beim ersten Start
   src/home/                 Home mit den drei Übungskacheln
-  src/exercises/            Übungen (derzeit Platzhalter)
+  src/exercises/common/     Timer, Statistik, gemeinsame Widgets
+  src/exercises/magic_square/  Magisches Quadrat (Logik + Screen)
+  src/exercises/day_for_date/  A Day for Any Date (Logik + Screen)
+  src/exercises/mental_math/   Blitzrechnen (Logik + Screen)
   src/settings/             Einstellungen, Sprache, About, Copyright
 ```
