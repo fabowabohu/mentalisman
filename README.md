@@ -12,10 +12,12 @@ mathematische Übungen: **Magisches Quadrat**, **A Day for Any Date** und
 
 ## Setup
 
-Die Plattformordner sind noch nicht eingecheckt. Einmalig erzeugen:
+Bundle-ID: `de.fabowabohu.howtobecomemental` · Anzeigename: „How to become mental“
+
+Die Plattformordner sind noch nicht eingecheckt. Einmalig erzeugen (setzt Bundle-ID und Anzeigenamen):
 
 ```sh
-flutter create --org de.fabowabohu --project-name mentalisman --platforms android,ios .
+tool/create_platforms.sh
 flutter pub get
 flutter run
 ```
