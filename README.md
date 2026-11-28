@@ -22,6 +22,10 @@ flutter pub get
 flutter run
 ```
 
+## Debug-APK ohne lokales Setup
+
+Der CI-Job `build-apk` baut bei jedem Push eine Debug-APK. Download: GitHub → Actions → Lauf auswählen → Artifacts (14 Tage verfügbar). Installation per Sideload ("Unbekannte Quellen" erlauben).
+
 ## Checks
 
 ```sh

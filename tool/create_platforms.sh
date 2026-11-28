@@ -7,8 +7,14 @@ cd "$(dirname "$0")/.."
 BUNDLE_ID="de.fabowabohu.howtobecomemental"
 DISPLAY_NAME="How to become mental"
 
+had_default_test=0
+[ -f test/widget_test.dart ] && had_default_test=1
+
 flutter create --org de.fabowabohu --project-name mentalisman \
-  --platforms android,ios .
+  --platforms android,ios --no-pub .
+
+# flutter create legt einen Counter-Test an, der zu dieser App nicht passt.
+[ "$had_default_test" = 0 ] && rm -f test/widget_test.dart
 
 # Android: applicationId + Label (Kotlin- oder Groovy-DSL)
 for f in android/app/build.gradle.kts android/app/build.gradle; do
