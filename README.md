@@ -6,7 +6,7 @@ mathematische Übungen: **Magisches Quadrat**, **A Day for Any Date** und
 
 ## Stack
 
-- Flutter (stable, ≥ 3.35), Dart ≥ 3.9
+- Flutter (stable, ≥ 3.47), Dart ≥ 3.13; UI über `material_ui` / `cupertino_ui` (Nachfolger von `package:flutter/material.dart`)
 - i18n: `flutter gen-l10n`, ARB-Dateien in `lib/l10n/` (de, en, fr, es; Vorlage `app_en.arb`)
 - Navigation: `go_router` · State: `flutter_riverpod` · Persistenz: `shared_preferences`
 
