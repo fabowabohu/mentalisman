@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "Mentalisman",
+  "appTitle": "How to become mental",
   "chooseLanguage": "Choose your language",
   "@chooseLanguage": {
     "description": "Heading of the first-start language picker"
@@ -17,8 +17,8 @@
   "settingsLanguage": "Language",
   "settingsAbout": "About",
   "settingsCopyright": "Copyright",
-  "aboutText": "Mentalisman helps mentalists practise the techniques behind classic routines until they work reliably in front of an audience.",
-  "copyrightText": "© {year} Mentalisman. All rights reserved.",
+  "aboutText": "How to become mental helps mentalists practise the techniques behind classic routines until they work reliably in front of an audience.",
+  "copyrightText": "© {year} How to become mental. All rights reserved.",
   "@copyrightText": {
     "placeholders": {
       "year": {

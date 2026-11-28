@@ -1,6 +1,6 @@
-# Mentalisman
+# How to become mental
 
-Übungs-App (Android/iOS) für Mentalismus-Künstler. Version 1 enthält drei
+Übungs-App (Android/iOS, Repo/Package `mentalisman`) für Mentalismus-Künstler. Version 1 enthält drei
 mathematische Übungen: **Magisches Quadrat**, **A Day for Any Date** und
 **Blitzrechnen**. Konzept: `Entwurf_Rechen-App.pdf` (Projektdateien).
 

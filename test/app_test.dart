@@ -60,7 +60,7 @@ void main() {
     await tester.tap(find.byKey(const Key('settingsButton')));
     await tester.pumpAndSettle();
     expect(find.text('Settings'), findsOneWidget);
-    expect(find.text('© 2026 Mentalisman. All rights reserved.'), findsOneWidget);
+    expect(find.text('© 2026 How to become mental. All rights reserved.'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('settingsLanguage')));
     await tester.pumpAndSettle();

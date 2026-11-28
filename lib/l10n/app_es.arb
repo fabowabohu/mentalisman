@@ -1,6 +1,6 @@
 {
   "@@locale": "es",
-  "appTitle": "Mentalisman",
+  "appTitle": "How to become mental",
   "chooseLanguage": "Elige tu idioma",
   "homeTitle": "¿Qué quieres practicar?",
   "exerciseMagicSquare": "Cuadrado mágico",
@@ -14,7 +14,7 @@
   "settingsLanguage": "Idioma",
   "settingsAbout": "Acerca de",
   "settingsCopyright": "Copyright",
-  "aboutText": "Mentalisman ayuda a los mentalistas a practicar las técnicas de los efectos clásicos hasta dominarlas ante el público.",
-  "copyrightText": "© {year} Mentalisman. Todos los derechos reservados.",
+  "aboutText": "How to become mental ayuda a los mentalistas a practicar las técnicas de los efectos clásicos hasta dominarlas ante el público.",
+  "copyrightText": "© {year} How to become mental. Todos los derechos reservados.",
   "version": "Versión {version}"
 }

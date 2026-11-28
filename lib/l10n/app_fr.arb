@@ -1,6 +1,6 @@
 {
   "@@locale": "fr",
-  "appTitle": "Mentalisman",
+  "appTitle": "How to become mental",
   "chooseLanguage": "Choisissez votre langue",
   "homeTitle": "Que voulez-vous entraîner ?",
   "exerciseMagicSquare": "Carré magique",
@@ -14,7 +14,7 @@
   "settingsLanguage": "Langue",
   "settingsAbout": "À propos",
   "settingsCopyright": "Copyright",
-  "aboutText": "Mentalisman aide les mentalistes à entraîner les techniques des grands classiques jusqu'à les maîtriser devant un public.",
-  "copyrightText": "© {year} Mentalisman. Tous droits réservés.",
+  "aboutText": "How to become mental aide les mentalistes à entraîner les techniques des grands classiques jusqu'à les maîtriser devant un public.",
+  "copyrightText": "© {year} How to become mental. Tous droits réservés.",
   "version": "Version {version}"
 }
