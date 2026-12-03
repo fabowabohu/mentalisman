@@ -1,6 +1,6 @@
 {
   "@@locale": "fr",
-  "appTitle": "How to become mental",
+  "appTitle": "Let's get mental",
   "chooseLanguage": "Choisissez votre langue",
   "homeTitle": "Que voulez-vous entraîner ?",
   "exerciseMagicSquare": "Carré magique",
@@ -13,8 +13,8 @@
   "settingsLanguage": "Langue",
   "settingsAbout": "À propos",
   "settingsCopyright": "Copyright",
-  "aboutText": "How to become mental aide les mentalistes à entraîner les techniques des grands classiques jusqu'à les maîtriser devant un public.",
-  "copyrightText": "© {year} How to become mental. Tous droits réservés.",
+  "aboutText": "Let's get mental aide les mentalistes à entraîner les techniques des grands classiques jusqu'à les maîtriser devant un public.",
+  "copyrightText": "© {year} Let's get mental. Tous droits réservés.",
   "version": "Version {version}",
   "check": "Vérifier",
   "newTask": "Nouveau",
@@ -68,5 +68,7 @@
   "mmAnswer": "Résultat",
   "mmNeedOperation": "Choisissez au moins une opération.",
   "mmNeedExponent": "Choisissez au moins un exposant pour les puissances.",
-  "mmNeedRoot": "Choisissez au moins un type de racine."
+  "mmNeedRoot": "Choisissez au moins un type de racine.",
+  "mmNthRoot": "Racine {n}e",
+  "mmFifthRootLimit": "La racine 5e est disponible pour des résultats de 3 chiffres maximum."
 }

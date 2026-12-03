@@ -85,6 +85,9 @@ abstract final class MagicSquare {
   }
 
   /// An example solution for a valid [sum] (row-major).
+  ///
+  /// Not shown in the app (there are many solutions); it proves that every
+  /// sum accepted by [isValidSum] is solvable and is used in tests.
   static List<int> solution(int size, int sum) {
     if (!isValidSum(size, sum)) throw ArgumentError.value(sum, 'sum');
     switch (size) {

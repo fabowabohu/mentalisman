@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "How to become mental",
+  "appTitle": "Let's get mental",
   "chooseLanguage": "Choose your language",
   "@chooseLanguage": {
     "description": "Heading of the first-start language picker"
@@ -16,8 +16,8 @@
   "settingsLanguage": "Language",
   "settingsAbout": "About",
   "settingsCopyright": "Copyright",
-  "aboutText": "How to become mental helps mentalists practise the techniques behind classic routines until they work reliably in front of an audience.",
-  "copyrightText": "© {year} How to become mental. All rights reserved.",
+  "aboutText": "Let's get mental helps mentalists practise the techniques behind classic routines until they work reliably in front of an audience.",
+  "copyrightText": "© {year} Let's get mental. All rights reserved.",
   "@copyrightText": {
     "placeholders": {
       "year": {
@@ -146,5 +146,14 @@
   "mmAnswer": "Result",
   "mmNeedOperation": "Select at least one operation.",
   "mmNeedExponent": "Select at least one exponent for powers.",
-  "mmNeedRoot": "Select at least one root type."
+  "mmNeedRoot": "Select at least one root type.",
+  "mmNthRoot": "{n}th root",
+  "mmFifthRootLimit": "The 5th root is available for results of up to 3 digits.",
+  "@mmNthRoot": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

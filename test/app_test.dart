@@ -65,7 +65,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Settings'), findsOneWidget);
     expect(
-      find.text('© 2026 How to become mental. All rights reserved.'),
+      find.text("© 2026 Let's get mental. All rights reserved."),
       findsOneWidget,
     );
 

@@ -30,7 +30,7 @@ class MentalMathSettingsController
 /// "47 + 86", "4042 : 47", "47³", "³√493039".
 String formatTask(MathTask t, String lang) {
   String f(int n) => formatNumber(n, lang);
-  const sup = {2: '²', 3: '³'};
+  const sup = {2: '²', 3: '³', 4: '⁴', 5: '⁵'};
   return switch (t.operation) {
     MathOperation.add => '${f(t.a)} + ${f(t.b)}',
     MathOperation.subtract => '${f(t.a)} − ${f(t.b)}',
@@ -288,18 +288,29 @@ class _MentalMathSettingsDialogState extends State<_MentalMathSettingsDialog> {
               Wrap(
                 spacing: 8,
                 children: [
-                  for (final k in MentalMath.exponentOptions)
+                  for (final k in MentalMath.rootOptions)
                     FilterChip(
                       key: Key('mm-root-$k'),
-                      label: Text(k == 2 ? l10n.mmSquareRoot : l10n.mmCubeRoot),
+                      label: Text(switch (k) {
+                        2 => l10n.mmSquareRoot,
+                        3 => l10n.mmCubeRoot,
+                        _ => l10n.mmNthRoot(k),
+                      }),
                       selected: _s.roots.contains(k),
-                      onSelected: (on) => setState(
-                        () => _s = _s.copyWith(roots: _toggle(_s.roots, k, on)),
-                      ),
+                      onSelected: MentalMath.rootFits(_s.digits, k)
+                          ? (on) => setState(
+                              () => _s = _s.copyWith(
+                                roots: _toggle(_s.roots, k, on),
+                              ),
+                            )
+                          : null,
                     ),
                 ],
               ),
-              if (_s.roots.isEmpty) Text(l10n.mmNeedRoot, style: error),
+              if (!MentalMath.rootFits(_s.digits, 5))
+                Text(l10n.mmFifthRootLimit),
+              if (_s.effectiveRoots.isEmpty)
+                Text(l10n.mmNeedRoot, style: error),
             ],
           ],
         ),

@@ -1,4 +1,4 @@
-# How to become mental
+# Let's get mental
 
 Übungs-App (Android/iOS, Repo/Package `mentalisman`) für Mentalismus-Künstler. Version 1 enthält drei
 mathematische Übungen: **Magisches Quadrat**, **A Day for Any Date** und
@@ -12,7 +12,7 @@ mathematische Übungen: **Magisches Quadrat**, **A Day for Any Date** und
 
 ## Setup
 
-Bundle-ID: `de.fabowabohu.howtobecomemental` · Anzeigename: „How to become mental“
+Bundle-ID: `de.fabowabohu.letsgetmental` · Anzeigename: „Let's get mental“
 
 Die Plattformordner sind noch nicht eingecheckt. Einmalig erzeugen (setzt Bundle-ID und Anzeigenamen):
 

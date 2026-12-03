@@ -1,6 +1,6 @@
 {
   "@@locale": "de",
-  "appTitle": "How to become mental",
+  "appTitle": "Let's get mental",
   "chooseLanguage": "Wähle deine Sprache",
   "homeTitle": "Was möchtest du üben?",
   "exerciseMagicSquare": "Magisches Quadrat",
@@ -13,8 +13,8 @@
   "settingsLanguage": "Sprache",
   "settingsAbout": "Über die App",
   "settingsCopyright": "Copyright",
-  "aboutText": "„How to become mental“ hilft Mentalist*innen, die Techniken hinter klassischen Kunststücken so lange zu üben, bis sie vor Publikum sicher sitzen.",
-  "copyrightText": "© {year} How to become mental. Alle Rechte vorbehalten.",
+  "aboutText": "„Let's get mental“ hilft Mentalist*innen, die Techniken hinter klassischen Kunststücken so lange zu üben, bis sie vor Publikum sicher sitzen.",
+  "copyrightText": "© {year} Let's get mental. Alle Rechte vorbehalten.",
   "version": "Version {version}",
   "check": "Prüfen",
   "newTask": "Neu",
@@ -68,5 +68,7 @@
   "mmAnswer": "Ergebnis",
   "mmNeedOperation": "Mindestens eine Rechenart wählen.",
   "mmNeedExponent": "Für Potenzen mindestens einen Exponenten wählen.",
-  "mmNeedRoot": "Für Wurzeln mindestens eine Wurzelart wählen."
+  "mmNeedRoot": "Für Wurzeln mindestens eine Wurzelart wählen.",
+  "mmNthRoot": "{n}. Wurzel",
+  "mmFifthRootLimit": "Die 5. Wurzel gibt es bis zu 3-stelligen Ergebnissen."
 }

@@ -4,8 +4,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-BUNDLE_ID="de.fabowabohu.howtobecomemental"
-DISPLAY_NAME="How to become mental"
+BUNDLE_ID="de.fabowabohu.letsgetmental"
+DISPLAY_NAME="Let's get mental"
 
 had_default_test=0
 [ -f test/widget_test.dart ] && had_default_test=1
@@ -31,7 +31,7 @@ sed -i.bak -E \
   "s/PRODUCT_BUNDLE_IDENTIFIER = de\.fabowabohu\.mentalisman;/PRODUCT_BUNDLE_IDENTIFIER = $BUNDLE_ID;/" \
   ios/Runner.xcodeproj/project.pbxproj && rm -f ios/Runner.xcodeproj/project.pbxproj.bak
 if [ -x /usr/libexec/PlistBuddy ]; then
-  /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName $DISPLAY_NAME" ios/Runner/Info.plist
+  /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName \"$DISPLAY_NAME\"" ios/Runner/Info.plist
 else
   sed -i.bak -E "/<key>CFBundleDisplayName<\/key>/{n;s#<string>.*</string>#<string>$DISPLAY_NAME</string>#;}" ios/Runner/Info.plist
   rm -f ios/Runner/Info.plist.bak

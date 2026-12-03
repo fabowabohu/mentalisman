@@ -1,6 +1,6 @@
 {
   "@@locale": "es",
-  "appTitle": "How to become mental",
+  "appTitle": "Let's get mental",
   "chooseLanguage": "Elige tu idioma",
   "homeTitle": "¿Qué quieres practicar?",
   "exerciseMagicSquare": "Cuadrado mágico",
@@ -13,8 +13,8 @@
   "settingsLanguage": "Idioma",
   "settingsAbout": "Acerca de",
   "settingsCopyright": "Copyright",
-  "aboutText": "How to become mental ayuda a los mentalistas a practicar las técnicas de los efectos clásicos hasta dominarlas ante el público.",
-  "copyrightText": "© {year} How to become mental. Todos los derechos reservados.",
+  "aboutText": "Let's get mental ayuda a los mentalistas a practicar las técnicas de los efectos clásicos hasta dominarlas ante el público.",
+  "copyrightText": "© {year} Let's get mental. Todos los derechos reservados.",
   "version": "Versión {version}",
   "check": "Comprobar",
   "newTask": "Nuevo",
@@ -68,5 +68,7 @@
   "mmAnswer": "Resultado",
   "mmNeedOperation": "Elige al menos una operación.",
   "mmNeedExponent": "Elige al menos un exponente para las potencias.",
-  "mmNeedRoot": "Elige al menos un tipo de raíz."
+  "mmNeedRoot": "Elige al menos un tipo de raíz.",
+  "mmNthRoot": "Raíz {n}.ª",
+  "mmFifthRootLimit": "La raíz 5.ª está disponible para resultados de hasta 3 cifras."
 }

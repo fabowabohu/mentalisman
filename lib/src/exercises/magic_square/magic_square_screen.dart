@@ -105,18 +105,6 @@ class _MagicSquareScreenState extends ConsumerState<MagicSquareScreen>
     });
   }
 
-  void _onReveal() {
-    final sol = MagicSquare.solution(_size, _target);
-    setState(() {
-      recordReveal();
-      for (var i = 0; i < sol.length; i++) {
-        _cells[i].text = '${sol[i]}';
-      }
-      _check = MagicSquare.check(_size, _target, sol);
-      _message = null;
-    });
-  }
-
   void _onEdited() {
     if (_check != null || _message != null) {
       setState(() {
@@ -168,7 +156,6 @@ class _MagicSquareScreenState extends ConsumerState<MagicSquareScreen>
           TaskActions(
             finished: session.isFinished,
             onCheck: _onCheck,
-            onReveal: _onReveal,
             onNew: () => setState(_newTask),
           ),
         ],

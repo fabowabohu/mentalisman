@@ -134,7 +134,7 @@ void main() {
     expect(_stats(prefs, 'day-for-date'), containsPair('solved', 0));
   });
 
-  testWidgets('magic square: incomplete, duplicates, reveal, solve', (
+  testWidgets('magic square: incomplete, duplicates, solve; no reveal', (
     tester,
   ) async {
     final prefs = await _open(tester, 'magic-square', seed: 3);
@@ -156,17 +156,15 @@ void main() {
       findsOneWidget,
     );
 
-    await _tap(tester, 'revealButton');
+    expect(find.byKey(const Key('revealButton')), findsNothing);
     final sol = MagicSquare.solution(4, first);
-    expect(
-      tester
-          .widget<TextField>(find.byKey(const Key('cell-0')))
-          .controller!
-          .text,
-      '${sol[0]}',
-    );
+    for (var i = 0; i < 16; i++) {
+      await tester.enterText(find.byKey(Key('cell-$i')), '${sol[i]}');
+    }
+    await _tap(tester, 'checkButton');
+    expect(find.text('Richtig!'), findsOneWidget);
     expect(_stats(prefs, 'magic-square'), containsPair('tasks', 1));
-    expect(_stats(prefs, 'magic-square'), containsPair('solved', 0));
+    expect(_stats(prefs, 'magic-square'), containsPair('firstTry', 0));
 
     await _tap(tester, 'newButton');
     expect(find.text('Zielsumme $second'), findsOneWidget);

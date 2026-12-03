@@ -264,19 +264,21 @@ class FeedbackText extends StatelessWidget {
   }
 }
 
-/// "Check", "Show solution", "New" row shared by all exercises.
+/// "Check", "Show solution" (optional), "New" row shared by all exercises.
 class TaskActions extends StatelessWidget {
   const TaskActions({
     super.key,
     required this.finished,
     required this.onCheck,
-    required this.onReveal,
+    this.onReveal,
     required this.onNew,
   });
 
   final bool finished;
   final VoidCallback onCheck;
-  final VoidCallback onReveal;
+
+  /// Null hides the button (magic square: many valid solutions).
+  final VoidCallback? onReveal;
   final VoidCallback onNew;
 
   @override
@@ -292,11 +294,12 @@ class TaskActions extends StatelessWidget {
           onPressed: finished ? null : onCheck,
           child: Text(l10n.check),
         ),
-        OutlinedButton(
-          key: const Key('revealButton'),
-          onPressed: finished ? null : onReveal,
-          child: Text(l10n.showSolution),
-        ),
+        if (onReveal != null)
+          OutlinedButton(
+            key: const Key('revealButton'),
+            onPressed: finished ? null : onReveal,
+            child: Text(l10n.showSolution),
+          ),
         FilledButton.tonal(
           key: const Key('newButton'),
           onPressed: onNew,

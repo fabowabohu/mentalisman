@@ -22,6 +22,15 @@ class MathTask {
 abstract final class MentalMath {
   static const digitOptions = [2, 3, 4];
   static const exponentOptions = [2, 3];
+  static const rootOptions = [2, 3, 4, 5];
+
+  /// Largest radicand we generate: results must fit a 64-bit integer.
+  static const _maxValue = 0x7FFFFFFFFFFFFFFF;
+
+  /// Whether a [degree]-th root with a [digits]-digit result stays within
+  /// 64 bits. False only for the 5th root of a 4-digit result.
+  static bool rootFits(int digits, int degree) =>
+      BigInt.from(maxOf(digits)).pow(degree) <= BigInt.from(_maxValue);
 
   static int minOf(int digits) => _pow(10, digits - 1);
   static int maxOf(int digits) => _pow(10, digits) - 1;
@@ -69,7 +78,7 @@ abstract final class MentalMath {
         final base = _number(n, random, noTrailingZero: true);
         return MathTask(op, base, e, _pow(base, e));
       case MathOperation.root:
-        final degs = s.roots.toList()..sort();
+        final degs = s.effectiveRoots.toList()..sort();
         final k = degs[random.nextInt(degs.length)];
         final root = _number(n, random, noTrailingZero: true);
         return MathTask(op, _pow(root, k), k, root);
@@ -100,13 +109,19 @@ class MentalMathSettings {
   /// Root degrees used for [MathOperation.root].
   final Set<int> roots;
 
+  /// [roots] that fit 64 bits at the chosen [digits].
+  Set<int> get effectiveRoots => {
+    for (final k in roots)
+      if (MentalMath.rootFits(digits, k)) k,
+  };
+
   bool get isValid =>
       operations.isNotEmpty &&
       MentalMath.digitOptions.contains(digits) &&
       (!operations.contains(MathOperation.power) || exponents.isNotEmpty) &&
-      (!operations.contains(MathOperation.root) || roots.isNotEmpty) &&
+      (!operations.contains(MathOperation.root) || effectiveRoots.isNotEmpty) &&
       exponents.every(MentalMath.exponentOptions.contains) &&
-      roots.every(MentalMath.exponentOptions.contains);
+      roots.every(MentalMath.rootOptions.contains);
 
   MentalMathSettings copyWith({
     Set<MathOperation>? operations,

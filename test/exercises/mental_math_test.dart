@@ -7,7 +7,10 @@ import 'package:mentalisman/src/exercises/mental_math/mental_math.dart';
 int digitsOf(int n) => n.toString().length;
 
 void main() {
-  const all = MentalMathSettings(operations: {...MathOperation.values});
+  const all = MentalMathSettings(
+    operations: {...MathOperation.values},
+    roots: {2, 3, 4, 5},
+  );
 
   for (final n in MentalMath.digitOptions) {
     test('$n digits: all operations follow the rules', () {
@@ -39,9 +42,12 @@ void main() {
           case MathOperation.root:
             expect(digitsOf(t.result), n);
             expect(t.result % 10, isNot(0));
-            final p = t.b == 2
-                ? t.result * t.result
-                : t.result * t.result * t.result;
+            expect([2, 3, 4, 5], contains(t.b));
+            if (n == 4) expect(t.b, isNot(5));
+            var p = 1;
+            for (var i = 0; i < t.b; i++) {
+              p *= t.result;
+            }
             expect(t.a, p);
         }
       }
@@ -62,8 +68,43 @@ void main() {
     }
   });
 
-  test('largest result fits (4 digits cubed)', () {
+  test('all root degrees occur; 5th root only up to 3 digits', () {
+    expect(MentalMath.rootFits(3, 5), isTrue);
+    expect(MentalMath.rootFits(4, 4), isTrue);
+    expect(MentalMath.rootFits(4, 5), isFalse);
+    final r = Random(4);
+    final degrees = <int>{};
+    for (var i = 0; i < 400; i++) {
+      degrees.add(
+        MentalMath.generate(
+          all.copyWith(operations: {MathOperation.root}, digits: 3),
+          r,
+        ).b,
+      );
+    }
+    expect(degrees, {2, 3, 4, 5});
+    const only5 = MentalMathSettings(
+      operations: {MathOperation.root},
+      roots: {5},
+      digits: 4,
+    );
+    expect(only5.isValid, isFalse);
+    expect(only5.copyWith(digits: 3).isValid, isTrue);
+  });
+
+  test('largest numbers fit 64 bits', () {
     expect(9999 * 9999 * 9999, 999700029999);
+    expect(
+      MentalMath.generate(
+        const MentalMathSettings(
+          operations: {MathOperation.root},
+          roots: {4},
+          digits: 4,
+        ),
+        Random(1),
+      ).a,
+      greaterThan(0),
+    );
   });
 
   test('settings validation and json', () {
@@ -76,10 +117,10 @@ void main() {
       isFalse,
     );
     final s = MentalMathSettings.fromJson(
-      all.copyWith(digits: 3, roots: {3}).toJson(),
+      all.copyWith(digits: 3, roots: {3, 5}).toJson(),
     );
     expect(s.digits, 3);
-    expect(s.roots, {3});
+    expect(s.roots, {3, 5});
     expect(s.operations, MathOperation.values.toSet());
     expect(MentalMathSettings.fromJson({'digits': 7}).digits, 2);
   });
