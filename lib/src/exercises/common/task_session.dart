@@ -1,6 +1,11 @@
 /// Result of a finished task, as it enters the statistics.
 class TaskOutcome {
-  const TaskOutcome({required this.firstTry, required this.solved, this.time});
+  const TaskOutcome({
+    required this.firstTry,
+    required this.solved,
+    this.time,
+    this.startedAt,
+  });
 
   /// Solved with the very first check.
   final bool firstTry;
@@ -10,6 +15,9 @@ class TaskOutcome {
 
   /// Time until solved; null if not solved.
   final Duration? time;
+
+  /// When the task was shown.
+  final DateTime? startedAt;
 }
 
 /// Tracks one task: elapsed time, attempts, and how it ended.
@@ -29,6 +37,7 @@ class TaskSession {
   bool get isFinished => _end != null;
   bool get revealed => _revealed;
   int get wrongAttempts => _wrongAttempts;
+  DateTime get startedAt => _start;
 
   Duration get elapsed => (_end ?? _clock()).difference(_start);
 
@@ -45,6 +54,7 @@ class TaskSession {
       firstTry: _wrongAttempts == 0,
       solved: true,
       time: elapsed,
+      startedAt: _start,
     );
   }
 
@@ -53,6 +63,6 @@ class TaskSession {
     if (isFinished) return null;
     _end = _clock();
     _revealed = true;
-    return const TaskOutcome(firstTry: false, solved: false);
+    return TaskOutcome(firstTry: false, solved: false, startedAt: _start);
   }
 }

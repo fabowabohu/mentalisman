@@ -6,7 +6,8 @@ import '../../../l10n/app_localizations.dart';
 import '../common/exercise_widgets.dart';
 import '../common/json_settings.dart';
 import '../common/number_format.dart';
-import '../exercise.dart';
+import '../../modules/module_registry.dart';
+import '../../modules/training_module.dart';
 import 'magic_square.dart';
 
 final magicSquareSettingsProvider =
@@ -37,7 +38,10 @@ class MagicSquareScreen extends ConsumerStatefulWidget {
 class _MagicSquareScreenState extends ConsumerState<MagicSquareScreen>
     with ExerciseTaskState {
   @override
-  Exercise get exercise => Exercise.magicSquare;
+  TrainingModule get module => Modules.magicSquare;
+
+  @override
+  String get variant => '${_size}x$_size';
 
   late int _size;
   late int _target;
@@ -130,7 +134,8 @@ class _MagicSquareScreenState extends ConsumerState<MagicSquareScreen>
     final l10n = AppLocalizations.of(context);
     final lang = Localizations.localeOf(context).languageCode;
     return ExerciseScaffold(
-      exercise: exercise,
+      module: module,
+      variant: variant,
       session: session,
       onOpenSettings: _openSettings,
       body: ListView(

@@ -1,11 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../exercises/exercise.dart';
-import '../exercises/day_for_date/day_for_date_screen.dart';
-import '../exercises/magic_square/magic_square_screen.dart';
-import '../exercises/mental_math/mental_math_screen.dart';
 import '../home/home_screen.dart';
+import '../modules/module_registry.dart';
+import '../modules/module_screen.dart';
+import '../modules/training_module.dart';
 import '../onboarding/language_screen.dart';
 import '../settings/about_screen.dart';
 import '../settings/locale_controller.dart';
@@ -16,7 +15,7 @@ abstract final class Routes {
   static const language = '/language';
   static const settings = '/settings';
   static const about = '/settings/about';
-  static String exercise(Exercise e) => '/exercise/${e.slug}';
+  static String module(TrainingModule m) => '/module/${m.id}';
 }
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -50,17 +49,18 @@ final routerProvider = Provider<GoRouter>((ref) {
         ],
       ),
       GoRoute(
-        path: '/exercise/:slug',
+        path: '/module/:id',
         redirect: (context, state) =>
-            Exercise.fromSlug(state.pathParameters['slug']) == null
-            ? Routes.home
-            : null,
+            moduleById(state.pathParameters['id'])?.available ?? false
+            ? null
+            : Routes.home,
         builder: (context, state) =>
-            switch (Exercise.fromSlug(state.pathParameters['slug'])!) {
-              Exercise.magicSquare => const MagicSquareScreen(),
-              Exercise.dayForDate => const DayForDateScreen(),
-              Exercise.mentalMath => const MentalMathScreen(),
-            },
+            ModuleScreen(module: moduleById(state.pathParameters['id'])!),
+      ),
+      // Links of version 0.1.
+      GoRoute(
+        path: '/exercise/:id',
+        redirect: (context, state) => '/module/${state.pathParameters['id']}',
       ),
     ],
   );

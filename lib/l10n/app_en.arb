@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "Let's get mental",
+  "appTitle": "Let's Get Mental",
   "chooseLanguage": "Choose your language",
   "@chooseLanguage": {
     "description": "Heading of the first-start language picker"
@@ -16,8 +16,8 @@
   "settingsLanguage": "Language",
   "settingsAbout": "About",
   "settingsCopyright": "Copyright",
-  "aboutText": "Let's get mental helps mentalists practise the techniques behind classic routines until they work reliably in front of an audience.",
-  "copyrightText": "© {year} Let's get mental. All rights reserved.",
+  "aboutText": "Let's Get Mental helps mentalists practise the techniques behind classic routines until they work reliably in front of an audience.",
+  "copyrightText": "© {year} Let's Get Mental. All rights reserved.",
   "@copyrightText": {
     "placeholders": {
       "year": {
@@ -155,5 +155,21 @@
         "type": "int"
       }
     }
-  }
+  },
+  "categoryCalculation": "Mental calculation",
+  "categoryMemory": "Memory",
+  "exerciseGiantMemory": "The Giant Memory",
+  "exerciseGiantMemoryDescription": "Memorise long word lists including their order.",
+  "exerciseKnightsTour": "The Knight's Tour",
+  "exerciseKnightsTourDescription": "Move the knight across every square of the board.",
+  "exerciseSequences": "Number and Card Sequences",
+  "exerciseSequencesDescription": "Memorise number sequences and card stacks.",
+  "exerciseBilletReading": "Billet Reading",
+  "exerciseBilletReadingDescription": "Catch a brief glimpse and remember it for long.",
+  "comingSoon": "Coming soon",
+  "tabLearn": "Learn",
+  "tabTrain": "Train",
+  "learnUnavailable": "There is no explanation for this module yet.",
+  "statsBestTime": "Best time",
+  "statsBestTimeHint": "with the current settings"
 }

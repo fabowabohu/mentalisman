@@ -11,10 +11,16 @@ import 'package:mentalisman/src/exercises/day_for_date/day_for_date.dart';
 import 'package:mentalisman/src/exercises/day_for_date/day_for_date_screen.dart';
 import 'package:mentalisman/src/exercises/magic_square/magic_square.dart';
 import 'package:mentalisman/src/exercises/mental_math/mental_math.dart';
+import 'package:mentalisman/src/results/database.dart';
+import 'package:mentalisman/src/results/results.dart';
 import 'package:mentalisman/src/settings/locale_controller.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Opens [slug] in the German app with a seeded random source.
+import '../helpers/test_db.dart';
+
+late AppDatabase _db;
+
+/// Opens [slug] (training tab) in the German app with a seeded random source.
 Future<SharedPreferences> _open(
   WidgetTester tester,
   String slug, {
@@ -23,12 +29,18 @@ Future<SharedPreferences> _open(
   tester.view.physicalSize = const Size(900, 1800);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  SharedPreferences.setMockInitialValues({'locale': 'de'});
+  SharedPreferences.setMockInitialValues({
+    'locale': 'de',
+    'learnSeen.$slug': true,
+  });
   final prefs = await SharedPreferences.getInstance();
+  _db = testDatabase();
+  addTearDown(_db.close);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
+        databaseProvider.overrideWithValue(_db),
         randomProvider.overrideWithValue(Random(seed)),
         deviceRegionProvider.overrideWithValue('DE'),
       ],
@@ -54,12 +66,12 @@ Future<void> _tap(WidgetTester tester, String key) async {
   await _settle(tester);
 }
 
-Map<String, dynamic> _stats(SharedPreferences p, String slug) =>
-    jsonDecode(p.getString('stats.$slug')!) as Map<String, dynamic>;
+Future<ExerciseStats> _stats(String slug) =>
+    ResultRepository(_db).watchStats(slug).first;
 
 void main() {
   testWidgets('mental math: wrong, then right', (tester) async {
-    final prefs = await _open(tester, 'mental-math', seed: 11);
+    await _open(tester, 'mental-math', seed: 11);
     final task = MentalMath.generate(const MentalMathSettings(), Random(11));
 
     expect(find.text('Noch keine Daten'), findsOneWidget);
@@ -73,8 +85,8 @@ void main() {
     await tester.enterText(find.byKey(const Key('mmInput')), '${task.result}');
     await _tap(tester, 'checkButton');
     expect(find.text('Richtig!'), findsOneWidget);
-    expect(_stats(prefs, 'mental-math'), containsPair('tasks', 1));
-    expect(_stats(prefs, 'mental-math'), containsPair('firstTry', 0));
+    expect((await _stats('mental-math')).tasks, 1);
+    expect((await _stats('mental-math')).firstTry, 0);
     expect(find.textContaining('0 % (0 von 1)'), findsOneWidget);
   });
 
@@ -103,7 +115,7 @@ void main() {
   });
 
   testWidgets('day for date: wrong weekday, then right', (tester) async {
-    final prefs = await _open(tester, 'day-for-date', seed: 5);
+    await _open(tester, 'day-for-date', seed: 5);
     final date = DayForDate.randomDate(1900, 2099, Random(5));
     final answer = DayForDate.weekday(date);
     final wrong = answer % 7 + 1;
@@ -119,25 +131,25 @@ void main() {
     await _tap(tester, 'weekday-$answer');
     await _tap(tester, 'checkButton');
     expect(find.text('Richtig!'), findsOneWidget);
-    expect(_stats(prefs, 'day-for-date'), containsPair('firstTry', 0));
-    expect(_stats(prefs, 'day-for-date'), containsPair('solved', 1));
+    expect((await _stats('day-for-date')).firstTry, 0);
+    expect((await _stats('day-for-date')).solved, 1);
   });
 
   testWidgets('day for date: reveal names the weekday', (tester) async {
-    final prefs = await _open(tester, 'day-for-date', seed: 6);
+    await _open(tester, 'day-for-date', seed: 6);
     final date = DayForDate.randomDate(1900, 2099, Random(6));
     await _tap(tester, 'revealButton');
     expect(
       find.text('Lösung: ${weekdayName(DayForDate.weekday(date), 'de')}'),
       findsOneWidget,
     );
-    expect(_stats(prefs, 'day-for-date'), containsPair('solved', 0));
+    expect((await _stats('day-for-date')).solved, 0);
   });
 
   testWidgets('magic square: incomplete, duplicates, solve; no reveal', (
     tester,
   ) async {
-    final prefs = await _open(tester, 'magic-square', seed: 3);
+    await _open(tester, 'magic-square', seed: 3);
     final r = Random(3);
     final first = MagicSquare.pickSum(4, 34, 100, r)!;
     final second = MagicSquare.pickSum(4, 34, 100, r)!;
@@ -145,7 +157,7 @@ void main() {
 
     await _tap(tester, 'checkButton');
     expect(find.text('Bitte alle Felder ausfüllen.'), findsOneWidget);
-    expect(prefs.getString('stats.magic-square'), isNull);
+    expect((await _stats('magic-square')).tasks, 0);
 
     for (var i = 0; i < 16; i++) {
       await tester.enterText(find.byKey(Key('cell-$i')), '7');
@@ -163,8 +175,8 @@ void main() {
     }
     await _tap(tester, 'checkButton');
     expect(find.text('Richtig!'), findsOneWidget);
-    expect(_stats(prefs, 'magic-square'), containsPair('tasks', 1));
-    expect(_stats(prefs, 'magic-square'), containsPair('firstTry', 0));
+    expect((await _stats('magic-square')).tasks, 1);
+    expect((await _stats('magic-square')).firstTry, 0);
 
     await _tap(tester, 'newButton');
     expect(find.text('Zielsumme $second'), findsOneWidget);
@@ -174,8 +186,8 @@ void main() {
     }
     await _tap(tester, 'checkButton');
     expect(find.text('Richtig!'), findsOneWidget);
-    expect(_stats(prefs, 'magic-square'), containsPair('firstTry', 1));
-    expect(_stats(prefs, 'magic-square'), containsPair('tasks', 2));
+    expect((await _stats('magic-square')).firstTry, 1);
+    expect((await _stats('magic-square')).tasks, 2);
   });
 
   testWidgets('magic square: settings reject impossible range', (tester) async {
@@ -203,11 +215,11 @@ void main() {
   });
 
   testWidgets('stats sheet resets', (tester) async {
-    final prefs = await _open(tester, 'mental-math');
+    await _open(tester, 'mental-math');
     await _tap(tester, 'revealButton');
-    expect(_stats(prefs, 'mental-math'), containsPair('tasks', 1));
+    expect((await _stats('mental-math')).tasks, 1);
     await _tap(tester, 'statsButton');
     await _tap(tester, 'statsReset');
-    expect(_stats(prefs, 'mental-math'), containsPair('tasks', 0));
+    expect((await _stats('mental-math')).tasks, 0);
   });
 }

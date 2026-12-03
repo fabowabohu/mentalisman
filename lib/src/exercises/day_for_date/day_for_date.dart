@@ -47,6 +47,7 @@ class CalendarDate {
 enum YearRangePreset {
   currentYear,
   y1900to2099(1900, 2099),
+  y1800to2000(1800, 2000),
   y1800to2199(1800, 2199),
   y1600to3000(1600, 3000),
   custom;
