@@ -1,0 +1,20 @@
+{
+  "@@locale": "fr",
+  "appTitle": "How to become mental",
+  "chooseLanguage": "Choisissez votre langue",
+  "homeTitle": "Que voulez-vous entraîner ?",
+  "exerciseMagicSquare": "Carré magique",
+  "exerciseMagicSquareDescription": "Remplissez un carré 3×3, 4×4 ou 5×5 pour obtenir une somme donnée.",
+  "exerciseDayForDate": "A Day for Any Date",
+  "exerciseDayForDateDescription": "Trouvez le jour de la semaine d'une date aléatoire.",
+  "exerciseMentalMath": "Calcul éclair",
+  "exerciseMentalMathDescription": "Calculez opérations, puissances et racines de tête.",
+  "comingSoon": "Cet exercice arrive bientôt.",
+  "settingsTitle": "Paramètres",
+  "settingsLanguage": "Langue",
+  "settingsAbout": "À propos",
+  "settingsCopyright": "Copyright",
+  "aboutText": "How to become mental aide les mentalistes à entraîner les techniques des grands classiques jusqu'à les maîtriser devant un public.",
+  "copyrightText": "© {year} How to become mental. Tous droits réservés.",
+  "version": "Version {version}"
+}

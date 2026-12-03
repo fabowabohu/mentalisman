@@ -1,0 +1,37 @@
+{
+  "@@locale": "en",
+  "appTitle": "How to become mental",
+  "chooseLanguage": "Choose your language",
+  "@chooseLanguage": {
+    "description": "Heading of the first-start language picker"
+  },
+  "homeTitle": "What do you want to practise?",
+  "exerciseMagicSquare": "Magic Square",
+  "exerciseMagicSquareDescription": "Fill a 3×3, 4×4 or 5×5 square to a given sum.",
+  "exerciseDayForDate": "A Day for Any Date",
+  "exerciseDayForDateDescription": "Name the weekday of a random date.",
+  "exerciseMentalMath": "Lightning Calculation",
+  "exerciseMentalMathDescription": "Solve arithmetic, powers and roots in your head.",
+  "comingSoon": "This exercise is coming soon.",
+  "settingsTitle": "Settings",
+  "settingsLanguage": "Language",
+  "settingsAbout": "About",
+  "settingsCopyright": "Copyright",
+  "aboutText": "How to become mental helps mentalists practise the techniques behind classic routines until they work reliably in front of an audience.",
+  "copyrightText": "© {year} How to become mental. All rights reserved.",
+  "@copyrightText": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "version": "Version {version}",
+  "@version": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  }
+}

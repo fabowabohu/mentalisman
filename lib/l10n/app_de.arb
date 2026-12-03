@@ -1,0 +1,20 @@
+{
+  "@@locale": "de",
+  "appTitle": "How to become mental",
+  "chooseLanguage": "Wähle deine Sprache",
+  "homeTitle": "Was möchtest du üben?",
+  "exerciseMagicSquare": "Magisches Quadrat",
+  "exerciseMagicSquareDescription": "Fülle ein 3×3-, 4×4- oder 5×5-Quadrat auf eine vorgegebene Summe.",
+  "exerciseDayForDate": "A Day for Any Date",
+  "exerciseDayForDateDescription": "Nenne den Wochentag eines zufälligen Datums.",
+  "exerciseMentalMath": "Blitzrechnen",
+  "exerciseMentalMathDescription": "Rechne Grundrechenarten, Potenzen und Wurzeln im Kopf.",
+  "comingSoon": "Diese Übung folgt in Kürze.",
+  "settingsTitle": "Einstellungen",
+  "settingsLanguage": "Sprache",
+  "settingsAbout": "Über die App",
+  "settingsCopyright": "Copyright",
+  "aboutText": "„How to become mental“ hilft Mentalist*innen, die Techniken hinter klassischen Kunststücken so lange zu üben, bis sie vor Publikum sicher sitzen.",
+  "copyrightText": "© {year} How to become mental. Alle Rechte vorbehalten.",
+  "version": "Version {version}"
+}

@@ -1,0 +1,20 @@
+{
+  "@@locale": "es",
+  "appTitle": "How to become mental",
+  "chooseLanguage": "Elige tu idioma",
+  "homeTitle": "¿Qué quieres practicar?",
+  "exerciseMagicSquare": "Cuadrado mágico",
+  "exerciseMagicSquareDescription": "Rellena un cuadrado de 3×3, 4×4 o 5×5 hasta una suma dada.",
+  "exerciseDayForDate": "A Day for Any Date",
+  "exerciseDayForDateDescription": "Di el día de la semana de una fecha aleatoria.",
+  "exerciseMentalMath": "Cálculo relámpago",
+  "exerciseMentalMathDescription": "Resuelve operaciones, potencias y raíces de cabeza.",
+  "comingSoon": "Este ejercicio llegará pronto.",
+  "settingsTitle": "Ajustes",
+  "settingsLanguage": "Idioma",
+  "settingsAbout": "Acerca de",
+  "settingsCopyright": "Copyright",
+  "aboutText": "How to become mental ayuda a los mentalistas a practicar las técnicas de los efectos clásicos hasta dominarlas ante el público.",
+  "copyrightText": "© {year} How to become mental. Todos los derechos reservados.",
+  "version": "Versión {version}"
+}
