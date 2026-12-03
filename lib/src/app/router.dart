@@ -2,7 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../exercises/exercise.dart';
-import '../exercises/exercise_placeholder_screen.dart';
+import '../exercises/day_for_date/day_for_date_screen.dart';
+import '../exercises/magic_square/magic_square_screen.dart';
+import '../exercises/mental_math/mental_math_screen.dart';
 import '../home/home_screen.dart';
 import '../onboarding/language_screen.dart';
 import '../settings/about_screen.dart';
@@ -51,11 +53,14 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/exercise/:slug',
         redirect: (context, state) =>
             Exercise.fromSlug(state.pathParameters['slug']) == null
-                ? Routes.home
-                : null,
-        builder: (context, state) => ExercisePlaceholderScreen(
-          exercise: Exercise.fromSlug(state.pathParameters['slug'])!,
-        ),
+            ? Routes.home
+            : null,
+        builder: (context, state) =>
+            switch (Exercise.fromSlug(state.pathParameters['slug'])!) {
+              Exercise.magicSquare => const MagicSquareScreen(),
+              Exercise.dayForDate => const DayForDateScreen(),
+              Exercise.mentalMath => const MentalMathScreen(),
+            },
       ),
     ],
   );

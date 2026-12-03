@@ -22,8 +22,9 @@ Future<SharedPreferences> _pumpApp(
 }
 
 void main() {
-  testWidgets('first start shows language picker with all four languages',
-      (tester) async {
+  testWidgets('first start shows language picker with all four languages', (
+    tester,
+  ) async {
     await _pumpApp(tester);
     for (final code in supportedLanguages.keys) {
       expect(find.byKey(Key('language-$code')), findsOneWidget);
@@ -51,8 +52,11 @@ void main() {
   testWidgets('exercise tile opens its screen', (tester) async {
     await _pumpApp(tester, prefs: {'locale': 'en'});
     await tester.tap(find.byKey(const Key('exercise-mental-math')));
-    await tester.pumpAndSettle();
-    expect(find.text('This exercise is coming soon.'), findsOneWidget);
+    // The task timer ticks, so pumpAndSettle would never settle.
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('Lightning Calculation'), findsOneWidget);
+    expect(find.byKey(const Key('mmTask')), findsOneWidget);
+    expect(find.byKey(const Key('taskTimer')), findsOneWidget);
   });
 
   testWidgets('settings: change language, about, copyright', (tester) async {
@@ -60,7 +64,10 @@ void main() {
     await tester.tap(find.byKey(const Key('settingsButton')));
     await tester.pumpAndSettle();
     expect(find.text('Settings'), findsOneWidget);
-    expect(find.text('© 2026 How to become mental. All rights reserved.'), findsOneWidget);
+    expect(
+      find.text("© 2026 Let's get mental. All rights reserved."),
+      findsOneWidget,
+    );
 
     await tester.tap(find.byKey(const Key('settingsLanguage')));
     await tester.pumpAndSettle();
