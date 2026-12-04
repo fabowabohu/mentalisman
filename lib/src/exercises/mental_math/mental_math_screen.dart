@@ -6,7 +6,8 @@ import '../../../l10n/app_localizations.dart';
 import '../common/exercise_widgets.dart';
 import '../common/json_settings.dart';
 import '../common/number_format.dart';
-import '../exercise.dart';
+import '../../modules/module_registry.dart';
+import '../../modules/training_module.dart';
 import 'mental_math.dart';
 
 final mentalMathSettingsProvider =
@@ -51,9 +52,13 @@ class MentalMathScreen extends ConsumerStatefulWidget {
 class _MentalMathScreenState extends ConsumerState<MentalMathScreen>
     with ExerciseTaskState {
   @override
-  Exercise get exercise => Exercise.mentalMath;
+  TrainingModule get module => Modules.mentalMath;
+
+  @override
+  String get variant => _variant;
 
   late MathTask _task;
+  String _variant = '';
   final _input = TextEditingController();
   final _focus = FocusNode();
   String? _message;
@@ -73,10 +78,14 @@ class _MentalMathScreenState extends ConsumerState<MentalMathScreen>
   }
 
   void _newTask() {
-    _task = MentalMath.generate(
-      ref.read(mentalMathSettingsProvider),
-      ref.read(randomProvider),
-    );
+    final settings = ref.read(mentalMathSettingsProvider);
+    _task = MentalMath.generate(settings, ref.read(randomProvider));
+    // e.g. "multiply-3", "root3-2": operation (+ degree) and digit count.
+    final op = _task.operation;
+    final degree = op == MathOperation.power || op == MathOperation.root
+        ? '${_task.b}'
+        : '';
+    _variant = '${op.name}$degree-${settings.digits}';
     _input.clear();
     _message = null;
     restartSession();
@@ -135,7 +144,8 @@ class _MentalMathScreenState extends ConsumerState<MentalMathScreen>
     final text = Theme.of(context).textTheme;
 
     return ExerciseScaffold(
-      exercise: exercise,
+      module: module,
+      variant: variant,
       session: session,
       onOpenSettings: _openSettings,
       body: ListView(

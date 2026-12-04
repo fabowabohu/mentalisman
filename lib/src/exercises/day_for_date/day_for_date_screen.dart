@@ -4,7 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../common/exercise_widgets.dart';
 import '../common/json_settings.dart';
-import '../exercise.dart';
+import '../../modules/module_registry.dart';
+import '../../modules/training_module.dart';
 import 'calendar_names.dart';
 import 'day_for_date.dart';
 
@@ -41,9 +42,13 @@ class DayForDateScreen extends ConsumerStatefulWidget {
 class _DayForDateScreenState extends ConsumerState<DayForDateScreen>
     with ExerciseTaskState {
   @override
-  Exercise get exercise => Exercise.dayForDate;
+  TrainingModule get module => Modules.dayForDate;
+
+  @override
+  String get variant => _variant;
 
   late CalendarDate _date;
+  String _variant = '';
   int? _selected;
   final Set<int> _wrong = {};
   String? _message;
@@ -62,6 +67,7 @@ class _DayForDateScreenState extends ConsumerState<DayForDateScreen>
         .read(dayForDateSettingsProvider)
         .years(DateTime.now());
     _date = DayForDate.randomDate(from, to, ref.read(randomProvider));
+    _variant = '$from-$to';
     _selected = null;
     _wrong.clear();
     _message = null;
@@ -118,7 +124,8 @@ class _DayForDateScreenState extends ConsumerState<DayForDateScreen>
     final finished = session.isFinished;
 
     return ExerciseScaffold(
-      exercise: exercise,
+      module: module,
+      variant: variant,
       session: session,
       onOpenSettings: _openSettings,
       body: ListView(

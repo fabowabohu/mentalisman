@@ -6,17 +6,21 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../l10n/app_localizations.dart';
-import '../exercise.dart';
+import '../../modules/training_module.dart';
+import '../../results/results.dart';
 import 'number_format.dart';
-import 'stats.dart';
 import 'task_session.dart';
 
 /// Source of randomness for task generation; overridden in tests.
 final randomProvider = Provider<Random>((ref) => Random());
 
-/// Common state of an exercise screen: current [TaskSession] and stats.
+/// Common state of an exercise screen: current [TaskSession] and results.
 mixin ExerciseTaskState<T extends ConsumerStatefulWidget> on ConsumerState<T> {
-  Exercise get exercise;
+  TrainingModule get module;
+
+  /// Difficulty variant of the current task, e.g. `4x4`; personal bests are
+  /// kept per variant.
+  String get variant;
 
   TaskSession session = TaskSession();
 
@@ -25,27 +29,29 @@ mixin ExerciseTaskState<T extends ConsumerStatefulWidget> on ConsumerState<T> {
 
   void recordWrong() => session.wrong();
 
-  void recordCorrect() {
-    final o = session.correct();
-    if (o != null) ref.read(statsProvider(exercise).notifier).record(o);
-  }
+  void recordCorrect() => _record(session.correct());
 
-  void recordReveal() {
-    final o = session.reveal();
-    if (o != null) ref.read(statsProvider(exercise).notifier).record(o);
+  void recordReveal() => _record(session.reveal());
+
+  void _record(TaskOutcome? o) {
+    if (o == null) return;
+    ref.read(resultRepositoryProvider).record(module.id, o, variant: variant);
   }
 }
 
+/// Body of a practice tab: timer, statistics and settings above the task.
 class ExerciseScaffold extends StatelessWidget {
   const ExerciseScaffold({
     super.key,
-    required this.exercise,
+    required this.module,
+    required this.variant,
     required this.onOpenSettings,
     required this.session,
     required this.body,
   });
 
-  final Exercise exercise;
+  final TrainingModule module;
+  final String variant;
   final VoidCallback onOpenSettings;
   final TaskSession session;
   final Widget body;
@@ -53,41 +59,32 @@ class ExerciseScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(exercise.title(l10n)),
-        actions: [
-          IconButton(
-            key: const Key('statsButton'),
-            icon: const Icon(Icons.bar_chart),
-            tooltip: l10n.statsTitle,
-            onPressed: () => showStatsSheet(context, exercise),
-          ),
-          IconButton(
-            key: const Key('exerciseSettingsButton'),
-            icon: const Icon(Icons.tune),
-            tooltip: l10n.exerciseSettings,
-            onPressed: onOpenSettings,
-          ),
-        ],
-      ),
-      body: SafeArea(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-              child: Row(
-                children: [
-                  TaskTimer(session: session),
-                  const SizedBox(width: 12),
-                  Expanded(child: StatsLine(exercise: exercise)),
-                ],
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 4, 4, 0),
+          child: Row(
+            children: [
+              TaskTimer(session: session),
+              const SizedBox(width: 12),
+              Expanded(child: StatsLine(module: module)),
+              IconButton(
+                key: const Key('statsButton'),
+                icon: const Icon(Icons.bar_chart),
+                tooltip: l10n.statsTitle,
+                onPressed: () => showStatsSheet(context, module, variant),
               ),
-            ),
-            Expanded(child: body),
-          ],
+              IconButton(
+                key: const Key('exerciseSettingsButton'),
+                icon: const Icon(Icons.tune),
+                tooltip: l10n.exerciseSettings,
+                onPressed: onOpenSettings,
+              ),
+            ],
+          ),
         ),
-      ),
+        Expanded(child: body),
+      ],
     );
   }
 }
@@ -143,15 +140,15 @@ String _percent(double rate) => (rate * 100).round().toString();
 
 /// One-line summary of the exercise statistics.
 class StatsLine extends ConsumerWidget {
-  const StatsLine({super.key, required this.exercise});
+  const StatsLine({super.key, required this.module});
 
-  final Exercise exercise;
+  final TrainingModule module;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final lang = Localizations.localeOf(context).languageCode;
-    final s = ref.watch(statsProvider(exercise));
+    final s = ref.watch(statsProvider(module)).value ?? const ExerciseStats();
     final style = Theme.of(context).textTheme.bodySmall;
     final text = s.tasks == 0
         ? l10n.statsNone
@@ -170,69 +167,79 @@ class StatsLine extends ConsumerWidget {
   }
 }
 
-Future<void> showStatsSheet(BuildContext context, Exercise exercise) =>
-    showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      builder: (context) => Consumer(
-        builder: (context, ref, _) {
-          final l10n = AppLocalizations.of(context);
-          final lang = Localizations.localeOf(context).languageCode;
-          final s = ref.watch(statsProvider(exercise));
-          final value = Theme.of(context).textTheme.titleMedium;
-          return SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    '${l10n.statsTitle} · ${exercise.title(l10n)}',
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                  ListTile(
-                    title: Text(l10n.statsTasks),
-                    trailing: Text('${s.tasks}', style: value),
-                  ),
-                  ListTile(
-                    title: Text(l10n.statsFirstTry),
-                    trailing: Text(
-                      s.tasks == 0
-                          ? '–'
-                          : l10n.statsRate(
-                              _percent(s.firstTryRate!),
-                              s.firstTry,
-                              s.tasks,
-                            ),
-                    ),
-                  ),
-                  ListTile(
-                    title: Text(l10n.statsAvgTime),
-                    trailing: Text(
-                      s.averageTime == null
-                          ? '–'
-                          : formatSeconds(s.averageTime!, lang),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  OutlinedButton.icon(
-                    key: const Key('statsReset'),
-                    icon: const Icon(Icons.restart_alt),
-                    label: Text(l10n.statsReset),
-                    onPressed: s.tasks == 0
-                        ? null
-                        : () => ref
-                              .read(statsProvider(exercise).notifier)
-                              .reset(),
-                  ),
-                ],
+Future<void> showStatsSheet(
+  BuildContext context,
+  TrainingModule module,
+  String variant,
+) => showModalBottomSheet<void>(
+  context: context,
+  showDragHandle: true,
+  builder: (context) => Consumer(
+    builder: (context, ref, _) {
+      final l10n = AppLocalizations.of(context);
+      final lang = Localizations.localeOf(context).languageCode;
+      final s = ref.watch(statsProvider(module)).value ?? const ExerciseStats();
+      final best = ref.watch(bestTimeProvider((module, variant))).value;
+      final value = Theme.of(context).textTheme.titleMedium;
+      return SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                '${l10n.statsTitle} · ${module.title(l10n)}',
+                style: Theme.of(context).textTheme.titleMedium,
               ),
-            ),
-          );
-        },
-      ),
-    );
+              ListTile(
+                title: Text(l10n.statsTasks),
+                trailing: Text('${s.tasks}', style: value),
+              ),
+              ListTile(
+                title: Text(l10n.statsFirstTry),
+                trailing: Text(
+                  s.tasks == 0
+                      ? '–'
+                      : l10n.statsRate(
+                          _percent(s.firstTryRate!),
+                          s.firstTry,
+                          s.tasks,
+                        ),
+                ),
+              ),
+              ListTile(
+                title: Text(l10n.statsAvgTime),
+                trailing: Text(
+                  s.averageTime == null
+                      ? '–'
+                      : formatSeconds(s.averageTime!, lang),
+                ),
+              ),
+              ListTile(
+                title: Text(l10n.statsBestTime),
+                subtitle: Text(l10n.statsBestTimeHint),
+                trailing: Text(
+                  best == null ? '–' : formatSeconds(best, lang),
+                  key: const Key('statsBest'),
+                ),
+              ),
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                key: const Key('statsReset'),
+                icon: const Icon(Icons.restart_alt),
+                label: Text(l10n.statsReset),
+                onPressed: s.tasks == 0
+                    ? null
+                    : () => ref.read(resultRepositoryProvider).reset(module.id),
+              ),
+            ],
+          ),
+        ),
+      );
+    },
+  ),
+);
 
 enum FeedbackKind { info, correct, wrong }
 

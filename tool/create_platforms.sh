@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 BUNDLE_ID="de.fabowabohu.letsgetmental"
-DISPLAY_NAME="Let's get mental"
+DISPLAY_NAME="Let's Get Mental"
 
 had_default_test=0
 [ -f test/widget_test.dart ] && had_default_test=1
