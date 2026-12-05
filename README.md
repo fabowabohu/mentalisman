@@ -29,6 +29,26 @@ flutter run
 
 Der CI-Job `build-apk` baut bei jedem Push eine Debug-APK. Download: GitHub → Actions → Lauf auswählen → Artifacts (14 Tage verfügbar). Installation per Sideload ("Unbekannte Quellen" erlauben).
 
+## PWA (Web, z. B. iPhone ohne App Store)
+
+Der Workflow `pages.yml` baut bei jedem Push auf `main` die Web-Version und veröffentlicht sie auf
+GitHub Pages: https://fabowabohu.github.io/mentalisman/ (einmalig: Settings → Pages → Source
+„GitHub Actions“). Auf dem iPhone in Safari öffnen → Teilen → „Zum Home-Bildschirm“.
+
+Lokal:
+
+```sh
+tool/fetch_web_assets.sh          # sqlite3.wasm + drift_worker.js für drift im Browser
+flutter run -d chrome
+# oder Release-Build wie in CI:
+flutter build web --base-href /mentalisman/ --no-web-resources-cdn
+tool/finalize_web_build.sh        # Offline-Cache (build/web/sw.js)
+```
+
+Hinweise: Flutters eigener Service Worker ist ein Stub, Offline übernimmt `web/sw.js` (auf localhost
+nicht registriert). Im Web ist `int` ein JS-Double; die 4. Wurzel mit 4-stelligem Ergebnis ist dort
+deshalb gesperrt.
+
 ## Checks
 
 ```sh

@@ -12,7 +12,16 @@ import 'src/settings/locale_controller.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final prefs = await SharedPreferences.getInstance();
-  final db = AppDatabase(driftDatabase(name: 'lets_get_mental'));
+  final db = AppDatabase(
+    driftDatabase(
+      name: 'lets_get_mental',
+      // Web (PWA): Dateien liefert tool/fetch_web_assets.sh nach web/.
+      web: DriftWebOptions(
+        sqlite3Wasm: Uri.parse('sqlite3.wasm'),
+        driftWorker: Uri.parse('drift_worker.js'),
+      ),
+    ),
+  );
   await ResultRepository(db)
       .migrateLegacyStats(prefs, moduleRegistry.map((m) => m.id));
   runApp(

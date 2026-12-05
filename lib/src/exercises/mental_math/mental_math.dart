@@ -24,13 +24,17 @@ abstract final class MentalMath {
   static const exponentOptions = [2, 3];
   static const rootOptions = [2, 3, 4, 5];
 
-  /// Largest radicand we generate: results must fit a 64-bit integer.
-  static const _maxValue = 0x7FFFFFFFFFFFFFFF;
+  /// Largest radicand we generate: it must be an exact `int`. Native that is
+  /// 2^63 - 1; on the web (`int` is a JS double) 2^53 - 1.
+  static final _maxValue = identical(0, 0.0)
+      ? BigInt.from(9007199254740991)
+      : BigInt.parse('9223372036854775807');
 
-  /// Whether a [degree]-th root with a [digits]-digit result stays within
-  /// 64 bits. False only for the 5th root of a 4-digit result.
+  /// Whether a [degree]-th root with a [digits]-digit result stays exact.
+  /// Native: false only for the 5th root of a 4-digit result; on the web
+  /// also for the 4th root of a 4-digit result.
   static bool rootFits(int digits, int degree) =>
-      BigInt.from(maxOf(digits)).pow(degree) <= BigInt.from(_maxValue);
+      BigInt.from(maxOf(digits)).pow(degree) <= _maxValue;
 
   static int minOf(int digits) => _pow(10, digits - 1);
   static int maxOf(int digits) => _pow(10, digits) - 1;
