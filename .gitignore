@@ -14,6 +14,21 @@ lib/l10n/app_localizations*.dart
 .vscode/
 *.iml
 .DS_Store
+# Signing & Secrets (nie committen)
+*.jks
+*.keystore
+*.p12
+*.p8
+*.pem
+*.mobileprovision
+key.properties
+android/key.properties
+android/local.properties
+ios/Flutter/Generated.xcconfig
+google-services.json
+GoogleService-Info.plist
+.env
+.env.*
 # drift web assets (tool/fetch_web_assets.sh)
 web/sqlite3.wasm
 web/drift_worker.js
