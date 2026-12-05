@@ -29,3 +29,6 @@ google-services.json
 GoogleService-Info.plist
 .env
 .env.*
+# drift web assets (tool/fetch_web_assets.sh)
+web/sqlite3.wasm
+web/drift_worker.js
