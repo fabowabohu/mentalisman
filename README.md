@@ -36,7 +36,9 @@ tool/finalize_web_build.sh        # Offline-Cache (build/web/sw.js)
 ```
 
 Hinweise: Flutters eigener Service Worker ist ein Stub, Offline übernimmt `web/sw.js` (auf localhost
-nicht registriert). Im Web ist `int` ein JS-Double (exakt bis 2^53 − 1); die 4. und 5. Wurzel mit
+nicht registriert, zum Testen z. B. über 127.0.0.2 aufrufen). Eine neue Version wartet im Hintergrund,
+bis der Hinweis „Neue Version verfügbar“ (`web/index.html`) angetippt wird; automatisch neu geladen
+wird nie. Im Web ist `int` ein JS-Double (exakt bis 2^53 − 1); die 4. und 5. Wurzel mit
 4-stelligem Ergebnis sind deshalb gesperrt.
 
 ## Checks

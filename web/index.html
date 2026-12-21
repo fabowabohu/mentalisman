@@ -21,14 +21,98 @@
   <title>Let's Get Mental</title>
   <style>
     html, body { margin: 0; height: 100%; background: #2A1752; }
+    #update {
+      position: fixed; z-index: 10; left: 12px; right: 12px;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      box-sizing: border-box; max-width: 480px; margin: 0 auto; padding: 8px 8px 8px 16px;
+      display: flex; align-items: center; gap: 8px;
+      border-radius: 12px; background: #2A1752; color: #fff;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, .5); font: 15px/1.3 system-ui, sans-serif;
+    }
+    #update[hidden] { display: none; }
+    #update span { flex: 1; }
+    #update button {
+      min-width: 44px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px;
+      background: none; color: inherit; font: inherit; cursor: pointer;
+    }
+    #update #update-reload { background: #E9DDFF; color: #2A1752; font-weight: 600; }
   </style>
 </head>
 <body>
   <script src="flutter_bootstrap.js" async></script>
+  <div id="update" role="status" hidden>
+    <span></span>
+    <button id="update-reload" type="button"></button>
+    <button id="update-later" type="button">✕</button>
+  </div>
   <script>
+    // Update-Hinweis. Bewusst hier statt in Flutter: index.html kommt online immer
+    // frisch vom Server, main.dart.js bis zum Update aus dem Cache.
+    // Neu geladen wird nur nach Antippen, sonst ginge eine laufende Übung verloren.
+    function watchForUpdate(reg) {
+      const sw = navigator.serviceWorker;
+      const bar = document.getElementById('update');
+      const [text, reload, later] = bar.children;
+      const texts = {
+        de: ['Neue Version verfügbar', 'Neu laden', 'Später'],
+        en: ['New version available', 'Reload', 'Later'],
+        fr: ['Nouvelle version disponible', 'Recharger', 'Plus tard'],
+        es: ['Nueva versión disponible', 'Recargar', 'Más tarde'],
+      };
+
+      function show() {
+        // In der App gewählte Sprache (shared_preferences), sonst die des Browsers.
+        let lang = navigator.language.slice(0, 2);
+        try { lang = JSON.parse(localStorage.getItem('flutter.locale')) || lang; } catch (_) {}
+        const [message, action, dismiss] = texts[lang] || texts.en;
+        text.textContent = message;
+        reload.textContent = action;
+        later.title = dismiss;
+        later.setAttribute('aria-label', dismiss);
+        bar.hidden = false;
+      }
+
+      function track(worker) {
+        if (!worker) return;
+        worker.addEventListener('statechange', () => {
+          // Ohne aktive Version ist es die Erstinstallation, kein Update.
+          if (worker.state === 'installed' && reg.active) show();
+        });
+      }
+
+      let accepted = false;
+      reload.addEventListener('click', () => {
+        accepted = true;
+        reload.disabled = true;
+        if (reg.waiting) reg.waiting.postMessage('skipWaiting');
+        else location.reload(); // schon in einem anderen Tab aktiviert
+      });
+      later.addEventListener('click', () => { bar.hidden = true; });
+
+      let controlled = !!sw.controller;
+      sw.addEventListener('controllerchange', () => {
+        if (accepted) location.reload();
+        else if (controlled) show(); // in einem anderen Tab aktualisiert
+        controlled = true;
+      });
+
+      if (reg.waiting && reg.active) show();
+      track(reg.installing);
+      reg.addEventListener('updatefound', () => track(reg.installing));
+
+      // Als installierte App bleibt die Seite oft tagelang ohne Neuladen offen.
+      const check = () => {
+        if (document.visibilityState === 'visible') reg.update().catch(() => {}); // offline
+      };
+      document.addEventListener('visibilitychange', check);
+      setInterval(check, 60 * 60 * 1000);
+    }
+
     // Offline-Cache (nicht auf localhost, damit `flutter run` nichts Altes ausliefert).
     if ('serviceWorker' in navigator && !['localhost', '127.0.0.1'].includes(location.hostname)) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').then(watchForUpdate);
+      });
     }
   </script>
 </body>
