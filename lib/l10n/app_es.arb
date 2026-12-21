@@ -84,5 +84,18 @@
   "tabTrain": "Entrenar",
   "learnUnavailable": "Este módulo todavía no tiene explicación.",
   "statsBestTime": "Mejor tiempo",
-  "statsBestTimeHint": "con los ajustes actuales"
+  "statsBestTimeHint": "con los ajustes actuales",
+  "ktShowVisited": "Mostrar casillas visitadas",
+  "ktShowVisitedOn": "Las casillas visitadas están marcadas y numeradas.",
+  "ktShowVisitedOff": "Tú recuerdas las casillas visitadas.",
+  "ktProgress": "Casilla {count} de {total}",
+  "ktErrors": "Errores: {count}",
+  "ktUndo": "Deshacer jugada",
+  "ktHint": "Toca la siguiente casilla del caballo.",
+  "ktIllegal": "{square} no está a un salto de caballo.",
+  "ktVisited": "Ya has visitado {square}.",
+  "ktDeadEnd": "Callejón sin salida: no hay casillas libres al alcance. Deshaz jugadas o empieza de nuevo.",
+  "ktSolved": "¡Conseguido! Has visitado las 64 casillas.",
+  "ktSolution": "Los números muestran un recorrido completo desde tu casilla inicial.",
+  "ktKnight": "Caballo"
 }

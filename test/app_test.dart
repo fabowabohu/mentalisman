@@ -56,18 +56,18 @@ void main() {
     expect(find.text('Gedächtnis'), findsOneWidget);
   });
 
-  testWidgets('home lists all six modules, three of them coming soon', (
+  testWidgets('home lists all six modules, two of them coming soon', (
     tester,
   ) async {
     await _pumpApp(tester, prefs: {'locale': 'de'});
-    for (final id in ['giant-memory', 'knights-tour', 'sequences']) {
+    for (final id in ['giant-memory', 'sequences']) {
       expect(find.byKey(Key('coming-soon-$id')), findsOneWidget);
     }
-    expect(find.text('Demnächst'), findsNWidgets(3));
+    expect(find.text('Demnächst'), findsNWidgets(2));
     expect(find.byKey(const Key('coming-soon-magic-square')), findsNothing);
 
     // Tapping a planned module does nothing.
-    await tester.tap(find.byKey(const Key('exercise-knights-tour')));
+    await tester.tap(find.byKey(const Key('exercise-sequences')));
     await tester.pumpAndSettle();
     expect(find.text('Was möchtest du üben?'), findsOneWidget);
   });

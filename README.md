@@ -3,7 +3,7 @@
 Trainings-App (Android/iOS, Repo/Package `mentalisman`) für Mentalist*innen, nach dem Lastenheft
 (`Lastenheft_LGM.docx`). Sechs Trainingsbereiche, jeweils mit **Lernen** (Erklärung) und
 **Trainieren**. Umgesetzt: **Magisches Quadrat**, **Kalenderrechnen** (A Day for Any Date),
-**Blitzrechnen**. Geplant und auf der Startseite als „Demnächst“: Riesengedächtnis, Rösselsprung,
+**Blitzrechnen**, **Rösselsprung**. Geplant und auf der Startseite als „Demnächst“: Riesengedächtnis,
 Zahlen- und Kartensequenzen.
 
 ## Stack
@@ -85,6 +85,7 @@ lib/
   src/exercises/magic_square/  Magisches Quadrat (Logik + Screen)
   src/exercises/day_for_date/  Kalenderrechnen (Logik + Screen)
   src/exercises/mental_math/   Blitzrechnen (Logik + Screen)
+  src/exercises/knights_tour/  Rösselsprung (Logik + Screen)
   src/settings/             Einstellungen, Sprache, About, Copyright
 assets/learn/<id>/<lang>.md Erklärtexte je Modul und Sprache
 ```

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../exercises/day_for_date/day_for_date_screen.dart';
+import '../exercises/knights_tour/knights_tour_screen.dart';
 import '../exercises/magic_square/magic_square_screen.dart';
 import '../exercises/mental_math/mental_math_screen.dart';
 import 'training_module.dart';
@@ -43,7 +44,7 @@ abstract final class Modules {
     trainer: (_) => const MentalMathScreen(),
   );
 
-  // Planned (Lastenheft ch. 7-9); trainer follows in later releases.
+  // Planned (Lastenheft ch. 7 and 9); trainer follows in later releases.
   static final giantMemory = TrainingModule(
     id: ModuleIds.giantMemory,
     category: ModuleCategory.memory,
@@ -58,6 +59,7 @@ abstract final class Modules {
     icon: Icons.grid_4x4,
     titleOf: (l) => l.exerciseKnightsTour,
     descriptionOf: (l) => l.exerciseKnightsTourDescription,
+    trainer: (_) => const KnightsTourScreen(),
   );
 
   static final sequences = TrainingModule(

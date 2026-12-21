@@ -84,5 +84,18 @@
   "tabTrain": "S'entraîner",
   "learnUnavailable": "Il n'y a pas encore d'explication pour ce module.",
   "statsBestTime": "Meilleur temps",
-  "statsBestTimeHint": "avec les réglages actuels"
+  "statsBestTimeHint": "avec les réglages actuels",
+  "ktShowVisited": "Afficher les cases visitées",
+  "ktShowVisitedOn": "Les cases visitées sont marquées et numérotées.",
+  "ktShowVisitedOff": "À vous de retenir les cases visitées.",
+  "ktProgress": "Case {count} sur {total}",
+  "ktErrors": "Erreurs : {count}",
+  "ktUndo": "Annuler le coup",
+  "ktHint": "Touchez la prochaine case du cavalier.",
+  "ktIllegal": "{square} n'est pas à un saut de cavalier.",
+  "ktVisited": "Vous avez déjà visité {square}.",
+  "ktDeadEnd": "Impasse : aucune case libre n'est accessible. Annulez des coups ou recommencez.",
+  "ktSolved": "Bravo ! Vous avez visité les 64 cases.",
+  "ktSolution": "Les nombres montrent un parcours complet depuis votre case de départ.",
+  "ktKnight": "Cavalier"
 }

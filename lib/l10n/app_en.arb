@@ -169,5 +169,49 @@
   "tabTrain": "Train",
   "learnUnavailable": "There is no explanation for this module yet.",
   "statsBestTime": "Best time",
-  "statsBestTimeHint": "with the current settings"
+  "statsBestTimeHint": "with the current settings",
+  "ktShowVisited": "Show visited squares",
+  "ktShowVisitedOn": "Visited squares are marked and numbered.",
+  "ktShowVisitedOff": "You keep track of the visited squares in your head.",
+  "ktProgress": "Square {count} of {total}",
+  "@ktProgress": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ktErrors": "Errors: {count}",
+  "@ktErrors": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ktUndo": "Take back move",
+  "ktHint": "Tap the knight's next square.",
+  "ktIllegal": "{square} is not a knight's move away.",
+  "@ktIllegal": {
+    "placeholders": {
+      "square": {
+        "type": "String"
+      }
+    }
+  },
+  "ktVisited": "You have already visited {square}.",
+  "@ktVisited": {
+    "placeholders": {
+      "square": {
+        "type": "String"
+      }
+    }
+  },
+  "ktDeadEnd": "Dead end: no unvisited square is in reach. Take back moves or start a new tour.",
+  "ktSolved": "Done! You visited all 64 squares.",
+  "ktSolution": "The numbers show a complete tour from your starting square.",
+  "ktKnight": "Knight"
 }

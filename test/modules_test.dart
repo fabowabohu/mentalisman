@@ -13,6 +13,7 @@ void main() {
       ModuleIds.magicSquare,
       ModuleIds.dayForDate,
       ModuleIds.mentalMath,
+      ModuleIds.knightsTour,
     ]);
     expect(
       moduleRegistry.where((m) => m.category == ModuleCategory.memory),
