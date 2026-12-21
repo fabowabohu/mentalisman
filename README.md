@@ -1,6 +1,6 @@
 # Let's Get Mental
 
-Trainings-App (Android/iOS, Repo/Package `mentalisman`) für Mentalist*innen, nach dem Lastenheft
+Trainings-App als Webapp (PWA; Repo/Package `mentalisman`) für Mentalist*innen, nach dem Lastenheft
 (`Lastenheft_LGM.docx`). Sechs Trainingsbereiche, jeweils mit **Lernen** (Erklärung) und
 **Trainieren**. Umgesetzt: **Magisches Quadrat**, **Kalenderrechnen** (A Day for Any Date),
 **Blitzrechnen**, **Rösselsprung**. Geplant und auf der Startseite als „Demnächst“: Riesengedächtnis,
@@ -15,39 +15,29 @@ Zahlen- und Kartensequenzen.
 
 ## Setup
 
-Bundle-ID: `de.fabowabohu.letsgetmental` · Anzeigename: „Let's Get Mental“
-
-Die Plattformordner sind noch nicht eingecheckt. Einmalig erzeugen (setzt Bundle-ID und Anzeigenamen):
-
 ```sh
-tool/create_platforms.sh
 flutter pub get
-flutter run
+tool/fetch_web_assets.sh          # sqlite3.wasm + drift_worker.js für drift im Browser
+flutter run -d chrome
 ```
 
-## Debug-APK ohne lokales Setup
-
-Der CI-Job `build-apk` baut bei jedem Push eine Debug-APK. Download: GitHub → Actions → Lauf auswählen → Artifacts (14 Tage verfügbar). Installation per Sideload ("Unbekannte Quellen" erlauben).
-
-## PWA (Web, z. B. iPhone ohne App Store)
+## Deployment
 
 Der Workflow `pages.yml` baut bei jedem Push auf `main` die Web-Version und veröffentlicht sie auf
 GitHub Pages: https://fabowabohu.github.io/mentalisman/ (einmalig: Settings → Pages → Source
-„GitHub Actions“). Auf dem iPhone in Safari öffnen → Teilen → „Zum Home-Bildschirm“.
+„GitHub Actions“). Installieren: im Browser öffnen und zum Startbildschirm hinzufügen (iPhone: Safari →
+Teilen → „Zum Home-Bildschirm“).
 
-Lokal:
+Release-Build lokal wie in CI:
 
 ```sh
-tool/fetch_web_assets.sh          # sqlite3.wasm + drift_worker.js für drift im Browser
-flutter run -d chrome
-# oder Release-Build wie in CI:
 flutter build web --base-href /mentalisman/ --no-web-resources-cdn
 tool/finalize_web_build.sh        # Offline-Cache (build/web/sw.js)
 ```
 
 Hinweise: Flutters eigener Service Worker ist ein Stub, Offline übernimmt `web/sw.js` (auf localhost
-nicht registriert). Im Web ist `int` ein JS-Double; die 4. Wurzel mit 4-stelligem Ergebnis ist dort
-deshalb gesperrt.
+nicht registriert). Im Web ist `int` ein JS-Double (exakt bis 2^53 − 1); die 4. und 5. Wurzel mit
+4-stelligem Ergebnis sind deshalb gesperrt.
 
 ## Checks
 

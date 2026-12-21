@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../exercises/common/task_session.dart';
 import '../modules/training_module.dart';
@@ -137,53 +136,4 @@ class ResultRepository {
   Future<void> reset(String moduleId) => (db.delete(
     db.sessionResults,
   )..where((t) => t.moduleId.equals(moduleId))).go();
-
-  /// Variant of rows converted from the pre-database statistics.
-  static const legacyVariant = 'legacy';
-
-  /// Moves the aggregated counters of version 0.1 (`stats.<id>` in shared
-  /// preferences) into result rows, keeping count, first-try rate and
-  /// average time. Runs once; the old keys are removed afterwards.
-  Future<void> migrateLegacyStats(
-    SharedPreferences prefs,
-    Iterable<String> moduleIds,
-  ) async {
-    for (final id in moduleIds) {
-      final key = 'stats.$id';
-      final raw = prefs.getString(key);
-      if (raw == null) continue;
-      try {
-        final j = jsonDecode(raw) as Map<String, dynamic>;
-        final tasks = j['tasks'] as int? ?? 0;
-        final firstTry = j['firstTry'] as int? ?? 0;
-        final solved = j['solved'] as int? ?? 0;
-        final total = j['totalMillis'] as int? ?? 0;
-        final avg = solved == 0 ? 0 : total ~/ solved;
-        final at = DateTime.fromMillisecondsSinceEpoch(0);
-        await db.batch((b) {
-          for (var i = 0; i < tasks; i++) {
-            final isSolved = i < solved;
-            // Spread the rounding remainder so the sum stays exact.
-            final ms = isSolved
-                ? avg + (i < total - avg * solved ? 1 : 0)
-                : null;
-            b.insert(
-              db.sessionResults,
-              SessionResultsCompanion.insert(
-                moduleId: id,
-                variant: const Value(legacyVariant),
-                startedAt: at,
-                durationMs: Value(ms),
-                solved: isSolved,
-                firstTry: i < firstTry,
-              ),
-            );
-          }
-        });
-      } on Object {
-        // Unreadable old data is dropped.
-      }
-      await prefs.remove(key);
-    }
-  }
 }

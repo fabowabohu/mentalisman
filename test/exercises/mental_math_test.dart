@@ -68,9 +68,10 @@ void main() {
     }
   });
 
-  test('all root degrees occur; 5th root only up to 3 digits', () {
+  test('all root degrees occur; 4th and 5th root only up to 3 digits', () {
     expect(MentalMath.rootFits(3, 5), isTrue);
-    expect(MentalMath.rootFits(4, 4), isTrue);
+    expect(MentalMath.rootFits(4, 3), isTrue);
+    expect(MentalMath.rootFits(4, 4), isFalse);
     expect(MentalMath.rootFits(4, 5), isFalse);
     final r = Random(4);
     final degrees = <int>{};
@@ -92,14 +93,14 @@ void main() {
     expect(only5.copyWith(digits: 3).isValid, isTrue);
   });
 
-  test('largest numbers fit 64 bits', () {
+  test('largest numbers stay exact on the web (2^53 - 1)', () {
     expect(9999 * 9999 * 9999, 999700029999);
     expect(
       MentalMath.generate(
         const MentalMathSettings(
           operations: {MathOperation.root},
-          roots: {4},
-          digits: 4,
+          roots: {5},
+          digits: 3,
         ),
         Random(1),
       ).a,

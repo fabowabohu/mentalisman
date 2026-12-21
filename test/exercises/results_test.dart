@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mentalisman/src/exercises/common/task_session.dart';
 import 'package:mentalisman/src/results/database.dart';
 import 'package:mentalisman/src/results/results.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/test_db.dart';
 
@@ -125,33 +124,6 @@ void main() {
       await repo.reset('mental-math');
       expect((await repo.watchStats('mental-math').first).tasks, 0);
       expect((await repo.watchStats('magic-square').first).tasks, 1);
-    });
-
-    test('migrates statistics of version 0.1', () async {
-      SharedPreferences.setMockInitialValues({
-        'stats.mental-math': jsonEncode({
-          'tasks': 5,
-          'firstTry': 2,
-          'solved': 3,
-          'totalMillis': 10001,
-        }),
-        'stats.magic-square': 'garbage',
-      });
-      final prefs = await SharedPreferences.getInstance();
-      await repo.migrateLegacyStats(prefs, ['mental-math', 'magic-square']);
-
-      final st = await repo.watchStats('mental-math').first;
-      expect(st.tasks, 5);
-      expect(st.firstTry, 2);
-      expect(st.solved, 3);
-      expect(st.totalMillis, 10001);
-      expect((await repo.watchStats('magic-square').first).tasks, 0);
-      expect(prefs.getString('stats.mental-math'), isNull);
-      expect(prefs.getString('stats.magic-square'), isNull);
-
-      // Running again changes nothing.
-      await repo.migrateLegacyStats(prefs, ['mental-math']);
-      expect((await repo.watchStats('mental-math').first).tasks, 5);
     });
   });
 }
