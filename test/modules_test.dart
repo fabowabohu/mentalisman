@@ -6,9 +6,9 @@ import 'package:mentalisman/src/modules/training_module.dart';
 import 'package:mentalisman/src/settings/locale_controller.dart';
 
 void main() {
-  test('registry holds the seven modules of the Lastenheft', () {
-    expect(moduleRegistry, hasLength(7));
-    expect(moduleRegistry.map((m) => m.id).toSet(), hasLength(7));
+  test('registry holds the six modules of the Lastenheft', () {
+    expect(moduleRegistry, hasLength(6));
+    expect(moduleRegistry.map((m) => m.id).toSet(), hasLength(6));
     expect(moduleRegistry.where((m) => m.available).map((m) => m.id), [
       ModuleIds.magicSquare,
       ModuleIds.dayForDate,
@@ -16,7 +16,7 @@ void main() {
     ]);
     expect(
       moduleRegistry.where((m) => m.category == ModuleCategory.memory),
-      hasLength(4),
+      hasLength(3),
     );
     expect(moduleById('knights-tour'), Modules.knightsTour);
     expect(moduleById('nope'), isNull);

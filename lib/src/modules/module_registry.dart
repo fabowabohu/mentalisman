@@ -13,7 +13,6 @@ abstract final class ModuleIds {
   static const giantMemory = 'giant-memory';
   static const knightsTour = 'knights-tour';
   static const sequences = 'sequences';
-  static const billetReading = 'billet-reading';
 }
 
 abstract final class Modules {
@@ -44,7 +43,7 @@ abstract final class Modules {
     trainer: (_) => const MentalMathScreen(),
   );
 
-  // Planned (Lastenheft ch. 7-10); trainer follows in later releases.
+  // Planned (Lastenheft ch. 7-9); trainer follows in later releases.
   static final giantMemory = TrainingModule(
     id: ModuleIds.giantMemory,
     category: ModuleCategory.memory,
@@ -68,14 +67,6 @@ abstract final class Modules {
     titleOf: (l) => l.exerciseSequences,
     descriptionOf: (l) => l.exerciseSequencesDescription,
   );
-
-  static final billetReading = TrainingModule(
-    id: ModuleIds.billetReading,
-    category: ModuleCategory.memory,
-    icon: Icons.draw,
-    titleOf: (l) => l.exerciseBilletReading,
-    descriptionOf: (l) => l.exerciseBilletReadingDescription,
-  );
 }
 
 /// All modules in home screen order.
@@ -86,7 +77,6 @@ final List<TrainingModule> moduleRegistry = [
   Modules.giantMemory,
   Modules.knightsTour,
   Modules.sequences,
-  Modules.billetReading,
 ];
 
 TrainingModule? moduleById(String? id) {
