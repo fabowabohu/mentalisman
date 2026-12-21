@@ -9,9 +9,14 @@ const FONT_CACHE = 'lgm-fonts';
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then((cache) => cache.addAll(PRECACHE.map((p) => new Request(p, { cache: 'reload' }))))
-      .then(() => self.skipWaiting()),
+      .then((cache) => cache.addAll(PRECACHE.map((p) => new Request(p, { cache: 'reload' })))),
   );
+});
+
+// Kein skipWaiting() bei der Installation: Eine neue Version wartet, bis der
+// Update-Hinweis in index.html angetippt wird (oder alle Tabs geschlossen sind).
+self.addEventListener('message', (event) => {
+  if (event.data === 'skipWaiting') self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
