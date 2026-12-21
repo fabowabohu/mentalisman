@@ -43,7 +43,7 @@ class _KnightsTourScreenState extends ConsumerState<KnightsTourScreen>
   /// not count as done from memory, even if they are hidden again.
   bool _assisted = false;
 
-  /// Last wrongly tapped square, marked until the next tap.
+  /// Visited square tapped by mistake in hidden mode, marked until the next tap.
   int? _wrongSquare;
   String? _message;
   FeedbackKind _kind = FeedbackKind.info;
@@ -80,9 +80,18 @@ class _KnightsTourScreenState extends ConsumerState<KnightsTourScreen>
       _message = null;
       switch (_tour.move(square)) {
         case TourMove.illegal:
-          _fail(square, l10n.ktIllegal(name));
+          // Obvious slip rather than a memory error: hint only.
+          _message = l10n.ktIllegal(name);
+          _kind = FeedbackKind.info;
         case TourMove.visited:
-          _fail(square, l10n.ktVisited(name));
+          _message = l10n.ktVisited(name);
+          if (_showVisited) {
+            _kind = FeedbackKind.info;
+          } else {
+            recordWrong();
+            _wrongSquare = square;
+            _kind = FeedbackKind.wrong;
+          }
         case TourMove.ok:
           _assisted |= _showVisited;
           if (_tour.isComplete) {
@@ -95,13 +104,6 @@ class _KnightsTourScreenState extends ConsumerState<KnightsTourScreen>
           }
       }
     });
-  }
-
-  void _fail(int square, String message) {
-    recordWrong();
-    _wrongSquare = square;
-    _message = message;
-    _kind = FeedbackKind.wrong;
   }
 
   void _onUndo() => setState(() {
@@ -167,12 +169,6 @@ class _KnightsTourScreenState extends ConsumerState<KnightsTourScreen>
                 key: const Key('ktErrors'),
                 style: textTheme.bodyMedium,
               ),
-              IconButton(
-                key: const Key('ktUndo'),
-                icon: const Icon(Icons.undo),
-                tooltip: l10n.ktUndo,
-                onPressed: finished || _tour.visitedCount == 1 ? null : _onUndo,
-              ),
             ],
           ),
           _Board(
@@ -187,6 +183,15 @@ class _KnightsTourScreenState extends ConsumerState<KnightsTourScreen>
             kind: _message == null ? FeedbackKind.info : _kind,
           ),
           const SizedBox(height: 12),
+          Center(
+            child: OutlinedButton.icon(
+              key: const Key('ktUndo'),
+              icon: const Icon(Icons.undo),
+              label: Text(l10n.ktUndo),
+              onPressed: finished || _tour.visitedCount == 1 ? null : _onUndo,
+            ),
+          ),
+          const SizedBox(height: 8),
           TaskActions(
             finished: finished,
             onReveal: _onReveal,
