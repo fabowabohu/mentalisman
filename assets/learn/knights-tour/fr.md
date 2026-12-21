@@ -57,7 +57,8 @@ Allez toujours sur la case qui offre le **moins** de sauts libres ensuite. Vous 
 - **Afficher les cases visitées** activé : les cases sont marquées et numérotées. Idéal pour apprendre.
 - **Afficher les cases visitées** désactivé : vous ne voyez que le cavalier, comme en conditions réelles.
 - Vous pouvez changer à tout moment. Les meilleurs temps sont séparés. Si les cases ont été visibles à un moment du parcours, il compte comme parcours avec affichage.
-- Les cases fausses et les coups annulés comptent comme erreurs.
+- **Annuler le coup** vous sort d'une impasse. Chaque coup annulé compte comme une erreur.
+- Une case déjà visitée ne compte comme erreur que si les cases visitées sont masquées. Si la case touchée n'est pas à un saut de cavalier, vous recevez seulement une indication.
 - **Voir la solution** numérote le parcours ci-dessus depuis votre case de départ.
 
 ## Pour la représentation

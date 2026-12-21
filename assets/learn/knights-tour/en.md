@@ -57,7 +57,8 @@ Always move to the square that has the **fewest** free onward moves. This clears
 - **Show visited squares** on: squares are marked and numbered. Good for learning.
 - **Show visited squares** off: you only see the knight. This is the real thing.
 - You can switch at any time. Best times are kept separately. If the squares were visible at any point of a tour, it counts as a tour with display.
-- Wrong squares and moves taken back count as errors.
+- **Take back move** gets you out of a dead end. Every move taken back counts as an error.
+- A square you have already visited only counts as an error while visited squares are hidden. Tapping a square that is not a knight's move away just gives you a hint.
 - **Show solution** numbers the tour above from your starting square.
 
 ## For the performance

@@ -245,9 +245,11 @@ void main() {
     expect(number(tour[1]), findsOneWidget);
     await tapSquare(tester, tour[0]);
     expect(find.textContaining('hast du schon besucht'), findsOneWidget);
-    expect(find.text('Fehler: 2'), findsOneWidget);
+    // Neither counts while visited squares are shown.
+    expect(find.text('Fehler: 0'), findsOneWidget);
 
     await _tap(tester, 'ktUndo');
+    expect(find.text('Fehler: 1'), findsOneWidget);
     expect(find.text('Feld 1 von 64'), findsOneWidget);
     expect(number(tour[1]), findsNothing);
 
@@ -284,6 +286,21 @@ void main() {
     expect(number(tour.first), findsOneWidget);
     expect((await _stats('knights-tour')).firstTry, 1);
     expect(await variants(), ['hidden']);
+  });
+
+  testWidgets('knights tour: hidden mode counts visited squares only', (
+    tester,
+  ) async {
+    await _open(tester, 'knights-tour', seed: 4);
+    final tour = KnightsTour.solutionFrom(Random(4).nextInt(64));
+    await _tap(tester, 'ktShowVisited');
+    await tapSquare(tester, tour[2]);
+    expect(find.textContaining('ist kein Springerzug'), findsOneWidget);
+    expect(find.text('Fehler: 0'), findsOneWidget);
+    await tapSquare(tester, tour[1]);
+    await tapSquare(tester, tour[0]);
+    expect(find.textContaining('hast du schon besucht'), findsOneWidget);
+    expect(find.text('Fehler: 1'), findsOneWidget);
   });
 
   testWidgets('knights tour: peeking makes it a tour with display', (

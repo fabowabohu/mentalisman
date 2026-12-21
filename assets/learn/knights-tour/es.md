@@ -57,7 +57,8 @@ Salta siempre a la casilla que tenga **menos** saltos libres a continuación. As
 - **Mostrar casillas visitadas** activado: las casillas se marcan y numeran. Ideal para aprender.
 - **Mostrar casillas visitadas** desactivado: solo ves el caballo, como en una actuación real.
 - Puedes cambiar en cualquier momento. Los mejores tiempos se guardan por separado. Si las casillas han estado visibles en algún momento, cuenta como recorrido con ayuda.
-- Las casillas erróneas y las jugadas deshechas cuentan como errores.
+- **Deshacer jugada** te saca de un callejón sin salida. Cada jugada deshecha cuenta como error.
+- Una casilla ya visitada solo cuenta como error si las casillas visitadas están ocultas. Si tocas una casilla que no está a un salto de caballo, solo recibes un aviso.
 - **Ver solución** numera el recorrido de arriba desde tu casilla inicial.
 
 ## Para la actuación

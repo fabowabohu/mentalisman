@@ -57,7 +57,8 @@ Ziehe immer auf das Feld, von dem aus es die **wenigsten** freien Weiterzüge gi
 - **Besuchte Felder anzeigen** an: Die Felder werden markiert und nummeriert. Gut zum Lernen.
 - **Besuchte Felder anzeigen** aus: Du siehst nur den Springer. Das ist der Ernstfall.
 - Du kannst jederzeit umschalten. Bestzeiten werden getrennt geführt. Waren die Felder während einer Tour einmal sichtbar, zählt sie als Tour mit Anzeige.
-- Falsche Felder und zurückgenommene Züge zählen als Fehler.
+- **Zug zurücknehmen** hilft aus einer Sackgasse. Jeder zurückgenommene Zug zählt als Fehler.
+- Ein bereits besuchtes Feld zählt nur als Fehler, wenn die besuchten Felder ausgeblendet sind. Tippst du ein Feld an, das kein Springerzug ist, gibt es nur einen Hinweis.
 - **Lösung zeigen** nummeriert die Tour von oben ab deinem Startfeld.
 
 ## Für die Vorführung
