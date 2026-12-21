@@ -45,14 +45,16 @@ class ExerciseScaffold extends StatelessWidget {
     super.key,
     required this.module,
     required this.variant,
-    required this.onOpenSettings,
+    this.onOpenSettings,
     required this.session,
     required this.body,
   });
 
   final TrainingModule module;
   final String variant;
-  final VoidCallback onOpenSettings;
+
+  /// Null hides the button (settings are part of the exercise itself).
+  final VoidCallback? onOpenSettings;
   final TaskSession session;
   final Widget body;
 
@@ -74,12 +76,13 @@ class ExerciseScaffold extends StatelessWidget {
                 tooltip: l10n.statsTitle,
                 onPressed: () => showStatsSheet(context, module, variant),
               ),
-              IconButton(
-                key: const Key('exerciseSettingsButton'),
-                icon: const Icon(Icons.tune),
-                tooltip: l10n.exerciseSettings,
-                onPressed: onOpenSettings,
-              ),
+              if (onOpenSettings != null)
+                IconButton(
+                  key: const Key('exerciseSettingsButton'),
+                  icon: const Icon(Icons.tune),
+                  tooltip: l10n.exerciseSettings,
+                  onPressed: onOpenSettings,
+                ),
             ],
           ),
         ),
@@ -271,18 +274,20 @@ class FeedbackText extends StatelessWidget {
   }
 }
 
-/// "Check", "Show solution" (optional), "New" row shared by all exercises.
+/// "Check" (optional), "Show solution" (optional), "New" row shared by all exercises.
 class TaskActions extends StatelessWidget {
   const TaskActions({
     super.key,
     required this.finished,
-    required this.onCheck,
+    this.onCheck,
     this.onReveal,
     required this.onNew,
   });
 
   final bool finished;
-  final VoidCallback onCheck;
+
+  /// Null hides the button (exercises that check every step).
+  final VoidCallback? onCheck;
 
   /// Null hides the button (magic square: many valid solutions).
   final VoidCallback? onReveal;
@@ -296,11 +301,12 @@ class TaskActions extends StatelessWidget {
       spacing: 12,
       runSpacing: 8,
       children: [
-        FilledButton(
-          key: const Key('checkButton'),
-          onPressed: finished ? null : onCheck,
-          child: Text(l10n.check),
-        ),
+        if (onCheck != null)
+          FilledButton(
+            key: const Key('checkButton'),
+            onPressed: finished ? null : onCheck,
+            child: Text(l10n.check),
+          ),
         if (onReveal != null)
           OutlinedButton(
             key: const Key('revealButton'),

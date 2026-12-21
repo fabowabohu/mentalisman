@@ -9,6 +9,7 @@ import 'package:mentalisman/src/exercises/common/exercise_widgets.dart';
 import 'package:mentalisman/src/exercises/day_for_date/calendar_names.dart';
 import 'package:mentalisman/src/exercises/day_for_date/day_for_date.dart';
 import 'package:mentalisman/src/exercises/day_for_date/day_for_date_screen.dart';
+import 'package:mentalisman/src/exercises/knights_tour/knights_tour.dart';
 import 'package:mentalisman/src/exercises/magic_square/magic_square.dart';
 import 'package:mentalisman/src/exercises/mental_math/mental_math.dart';
 import 'package:mentalisman/src/results/database.dart';
@@ -212,6 +213,109 @@ void main() {
       'from': 16,
       'to': 18,
     });
+  });
+
+  Future<void> tapSquare(WidgetTester tester, int square) async {
+    await tester.tap(
+      find.byKey(Key('square-${KnightsTour.squareName(square)}')),
+    );
+    await tester.pump();
+  }
+
+  Finder number(int square) =>
+      find.byKey(Key('number-${KnightsTour.squareName(square)}'));
+
+  Future<List<String>> variants() async => [
+    for (final r in await ResultRepository(_db).results('knights-tour'))
+      r.variant,
+  ];
+
+  testWidgets('knights tour: errors, undo and full tour with display', (
+    tester,
+  ) async {
+    await _open(tester, 'knights-tour', seed: 4);
+    final tour = KnightsTour.solutionFrom(Random(4).nextInt(64));
+    expect(find.text('Feld 1 von 64'), findsOneWidget);
+    expect(find.byKey(const Key('exerciseSettingsButton')), findsNothing);
+
+    await tapSquare(tester, tour[2]);
+    expect(find.textContaining('ist kein Springerzug'), findsOneWidget);
+    await tapSquare(tester, tour[1]);
+    expect(number(tour[0]), findsOneWidget);
+    expect(number(tour[1]), findsOneWidget);
+    await tapSquare(tester, tour[0]);
+    expect(find.textContaining('hast du schon besucht'), findsOneWidget);
+    expect(find.text('Fehler: 2'), findsOneWidget);
+
+    await _tap(tester, 'ktUndo');
+    expect(find.text('Feld 1 von 64'), findsOneWidget);
+    expect(number(tour[1]), findsNothing);
+
+    for (final s in tour.skip(1)) {
+      await tapSquare(tester, s);
+    }
+    await _settle(tester);
+    expect(find.textContaining('Geschafft!'), findsOneWidget);
+    final stats = await _stats('knights-tour');
+    expect((stats.tasks, stats.solved, stats.firstTry), (1, 1, 0));
+    expect(await variants(), ['visible']);
+  });
+
+  testWidgets('knights tour: hidden mode shows only the knight', (
+    tester,
+  ) async {
+    final prefs = await _open(tester, 'knights-tour', seed: 4);
+    final tour = KnightsTour.solutionFrom(Random(4).nextInt(64));
+    await _tap(tester, 'ktShowVisited');
+    expect(jsonDecode(prefs.getString('settings.knights-tour')!), {
+      'showVisited': false,
+    });
+    for (final s in tour.skip(1).take(62)) {
+      await tapSquare(tester, s);
+    }
+    for (final s in tour) {
+      expect(number(s), findsNothing);
+    }
+    expect(find.byKey(const Key('ktKnight')), findsOneWidget);
+
+    await tapSquare(tester, tour.last);
+    await _settle(tester);
+    // The finished tour is shown for review.
+    expect(number(tour.first), findsOneWidget);
+    expect((await _stats('knights-tour')).firstTry, 1);
+    expect(await variants(), ['hidden']);
+  });
+
+  testWidgets('knights tour: peeking makes it a tour with display', (
+    tester,
+  ) async {
+    await _open(tester, 'knights-tour', seed: 4);
+    final tour = KnightsTour.solutionFrom(Random(4).nextInt(64));
+    await _tap(tester, 'ktShowVisited');
+    await tapSquare(tester, tour[1]);
+    await _tap(tester, 'ktShowVisited');
+    expect(number(tour[0]), findsOneWidget);
+    await _tap(tester, 'ktShowVisited');
+    expect(number(tour[0]), findsNothing);
+    for (final s in tour.skip(2)) {
+      await tapSquare(tester, s);
+    }
+    await _settle(tester);
+    expect(await variants(), ['visible']);
+  });
+
+  testWidgets('knights tour: reveal numbers a tour from the start', (
+    tester,
+  ) async {
+    await _open(tester, 'knights-tour', seed: 4);
+    final tour = KnightsTour.solutionFrom(Random(4).nextInt(64));
+    await _tap(tester, 'revealButton');
+    for (final (i, s) in tour.indexed) {
+      expect(tester.widget<Text>(number(s)).data, '${i + 1}');
+    }
+    expect((await _stats('knights-tour')).solved, 0);
+    await _tap(tester, 'newButton');
+    expect(find.text('Feld 1 von 64'), findsOneWidget);
   });
 
   testWidgets('stats sheet resets', (tester) async {
