@@ -1,10 +1,10 @@
 # Let's Get Mental
 
 Trainings-App (Android/iOS, Repo/Package `mentalisman`) für Mentalist*innen, nach dem Lastenheft
-(`Lastenheft_LGM.docx`). Sieben Trainingsbereiche, jeweils mit **Lernen** (Erklärung) und
+(`Lastenheft_LGM.docx`). Sechs Trainingsbereiche, jeweils mit **Lernen** (Erklärung) und
 **Trainieren**. Umgesetzt: **Magisches Quadrat**, **Kalenderrechnen** (A Day for Any Date),
 **Blitzrechnen**, **Rösselsprung**. Geplant und auf der Startseite als „Demnächst“: Riesengedächtnis,
-Zahlen- und Kartensequenzen, Billet Reading.
+Zahlen- und Kartensequenzen.
 
 ## Stack
 
