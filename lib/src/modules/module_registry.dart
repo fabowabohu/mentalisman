@@ -76,8 +76,8 @@ final List<TrainingModule> moduleRegistry = [
   Modules.magicSquare,
   Modules.dayForDate,
   Modules.mentalMath,
-  Modules.giantMemory,
   Modules.knightsTour,
+  Modules.giantMemory,
   Modules.sequences,
 ];
 
