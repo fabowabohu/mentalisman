@@ -66,6 +66,14 @@ void main() {
     expect(find.text('Demnächst'), findsNWidgets(2));
     expect(find.byKey(const Key('coming-soon-magic-square')), findsNothing);
 
+    // Available modules come before the planned ones.
+    expect(
+      tester.getTopLeft(find.byKey(const Key('exercise-knights-tour'))).dy,
+      lessThan(
+        tester.getTopLeft(find.byKey(const Key('exercise-giant-memory'))).dy,
+      ),
+    );
+
     // Tapping a planned module does nothing.
     await tester.tap(find.byKey(const Key('exercise-sequences')));
     await tester.pumpAndSettle();
